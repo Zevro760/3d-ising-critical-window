@@ -1,0 +1,2721 @@
+\documentclass[11pt,letterpaper,oneside,reqno]{article}
+\usepackage[width=15.1cm,height=21.9cm,centering,headheight=15pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{refblue}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linkcolor=refblue,urlcolor=refblue,citecolor=refblue,
+ pdfauthor={},linktoc=all,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,
+ pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Magnetization in the critical window of the three-dimensional Ising model on a torus},
+ pdfsubject={The two-sided temperature window for the nearest-neighbor ferromagnet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\numberwithin{equation}{section}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\bc}{\beta_{\mathrm c}}
+\newcommand{\Pc}{\mathbb P_{\mathrm c}}
+\newcommand{\Ec}{\mathbb E_{\mathrm c}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\Delta_\sigma}
+\newcommand{\de}{\Delta_\varepsilon}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\N}{\mathcal N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\RG}{\mathcal R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1.}\enspace\ignorespaces}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\cum}{cum}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=5000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@shorttitle{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\normalfont\small
+    Magnetization in the critical window of the three-dimensional Ising model\hfil\thepage}%
+    \kern4pt\hrule height .35pt}}%
+  \let\@evenhead\@oddhead
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{shorttitle}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Magnetization in the critical window of the\\[3pt]
+   three-dimensional Ising model on a torus\par}
+\end{center}
+
+\begin{abstract}
+We study the zero-field magnetization of the three-dimensional nearest-neighbor Ising model on a
+cubic torus. We assume critical spin-field and conditional estimates from a preprint of Huang and
+thermal and bond estimates from preprints of Goel. The susceptibility drop to half its critical
+value sets the window width. For every convergent sequence of scaled inverse temperatures, the
+magnetization in units of its critical standard deviation converges in law and in all moments.
+The limiting variance is analytic with positive derivative. Distinct scaled temperatures give
+distinct laws even after standardization. Comparing two partition functions cancels the purely
+thermal terms. A local response gives a lower bound on the susceptibility derivative.
+\end{abstract}
+
+\section{The critical window}
+
+Can a change of temperature near criticality be absorbed into a rescaling of the magnetization?
+Consider the torus $\T_L=(\Z/L\Z)^3$, $L\ge3$, with unoriented nearest-neighbor bonds $E_L$. Write
+$\sigma_e=\sigma_x\sigma_y$ for $e=\{x,y\}$. At inverse temperature $\beta$ the law is
+\begin{equation*}
+ \Prob_{L,\beta}(\sigma)=\frac1{Z_L(\beta)}
+   \exp\left(\beta\sum_{e\in E_L}\sigma_e\right),
+ \qquad \sigma\in\{-1,1\}^{\T_L}.
+\end{equation*}
+Let $\bc$ be the critical inverse temperature on $\Z^3$. Set
+\begin{equation*}
+ M_L=\sum_{x\in\T_L}\sigma_x,\qquad
+ \chi_L(\beta)=L^{-3}\E_{L,\beta}M_L^2,\qquad
+ X_L=\frac{M_L}{(\E_{L,\bc}M_L^2)^{1/2}} .
+\end{equation*}
+We measure the width on the high-temperature side by
+\begin{equation}\label{eq:width}
+ \chi_L(\bc-w_L)=\tfrac12\chi_L(\bc),\qquad 0<w_L<\bc .
+\end{equation}
+
+The following theorem is conditional on the critical lattice estimates of Huang~\cite{H} and
+Goel~\cite{Thermal,Mass} in the forms specified in Sections~\ref{sec:torus} and~\ref{sec:prediction}.
+
+\begin{theorem}\label{th:main}
+For all sufficiently large $L$, \eqref{eq:width} has a unique solution.
+There is a unique family $(\mu_s)_{s\in\R}$ of symmetric probability
+measures on $\R$ such that, for every real sequence $s_L\to s\in\R$,
+as $L\to\infty$ through all integers,
+\begin{equation}\label{eq:main}
+ \mathcal L_{L,\bc+s_Lw_L}(X_L)\Rightarrow\mu_s,\qquad
+ \E_{L,\bc+s_Lw_L}X_L^k\longrightarrow \int_\R x^k\,\mu_s(\dd x)
+ \qquad(k=1,2,\ldots).
+\end{equation}
+For $Z_s\sim\mu_s$ the variance $v(s)=\E Z_s^2$ is real analytic and
+\begin{equation*}
+ v'(s)>0,\qquad v(\R)=(0,\infty),\qquad v(-1)=\tfrac12,\qquad v(0)=1 .
+\end{equation*}
+Moreover,
+\begin{equation*}
+ s\ne t\ \Longrightarrow\
+ \mathcal L\!\left(\frac{Z_s}{\sqrt{v(s)}}\right)
+ \ne\mathcal L\!\left(\frac{Z_t}{\sqrt{v(t)}}\right),\qquad
+ 1<\frac{\E Z_s^4}{v(s)^2}<3\quad(s\in\R).
+\end{equation*}
+\end{theorem}
+
+At $\beta_L=\bc+s_Lw_L$ with $s_L\to s$, we obtain the limiting variance of $X_L$
+and the limiting law of the magnetization standardized at $\beta_L$,
+\[
+ \frac{\chi_L(\beta_L)}{\chi_L(\bc)}\longrightarrow v(s),
+ \qquad
+ \frac{M_L}{\sqrt{\E_{L,\beta_L}M_L^2}}
+       \ \Rightarrow\ \frac{Z_s}{\sqrt{v(s)}} .
+\]
+The standardized law still determines $s$. For fixed $s,t$, first take the zero-field
+limits $Z_s,Z_t$. By~\eqref{eq:law}--\eqref{eq:growth}, the ratio of their log moment
+generating functions tends to one as the common argument tends to infinity.
+Convexity thus rules out a nontrivial rescaling.
+Negative $s$ corresponds to high temperature. The choice of one half in~\eqref{eq:width} fixes the
+unit of inverse temperature using only an observable in the same box. No amplitude for the
+correlation length or the magnetization enters the normalization.
+
+\subsection{Finite-size scaling and the distribution of magnetization}
+
+The shift and rounding of a transition in a finite system motivate the choice of a temperature
+window~\cite{FB}. Bruce~\cite{Bruce} studied the distribution of block averages of the order
+parameter. Binder~\cite{B81} examined how this distribution depends on block size and boundary
+conditions. For a three-dimensional periodic cube, Chen, Dohm and Stauffer~\cite[preprint,
+(12)]{CDS} give a perturbative scaling form involving temperature, external field and
+magnetization. They cite earlier work on finite $O(n)$ systems~\cite{CD,CDSch} for this
+scaling form. Its zero-field specialization already describes a family of distributions.
+Critical histograms have been studied numerically in~\cite{TB,XFL}.
+
+Itzykson, Pearson and Zuber~\cite[(2.12)]{IPZ} proposed a joint scaling equation in
+temperature and field for partition function zeros. For a periodic cube, Wada, Kitazawa
+and Kanaya~\cite[preprint, (9) and (38)]{WKK} assume such a scaling form for the singular
+factor of the partition function. They fit the rescaled second and fourth magnetization
+cumulants at zero field by quadratics in $L^{y_t}(T-T_{\mathrm c})/T_{\mathrm c}$,
+with $T$ the temperature and $y_t$ their thermal exponent.
+
+Near criticality Bl\"ote, Luijten and Heringa~\cite[model~1, Secs.~5.4--5.5]{BLH}
+fit the susceptibility and its derivative with respect to the coupling in the
+nearest-neighbor model. Dividing the susceptibility fit of Deng and
+Bl\"ote~\cite[model~2, (11)--(12) and Table~VI]{DB} by its value at the fitted
+critical coupling for the same $L$ gives a local approximation to
+$\chi_L(\beta)/\chi_L(\bc)$.
+
+A measure of the change in shape is the Binder parameter
+$(3-R)/2$, where $R=\E M_L^4/(\E M_L^2)^2$~\cite[(3) and Fig.~1]{KKO}.
+In one of their susceptibility fits for the nearest-neighbor model, Hasenbusch, Pinn and
+Vinti~\cite[preprint, (6) and Sec.~5.4.1, Table~17]{HPV} choose the temperature by fixing $1/R$.
+For $m=M_L/L^3$ and coupling $K$, Ferrenberg and Landau~\cite[(11) and (12c)]{FL}
+study the peaks of two different quantities, $\partial_K\log\E m^2$ and
+$K L^3\Var(|m|)$. Ferrenberg, Xu and Landau~\cite[preprint, (12) and p.~7]{FXL}
+also locate the peak of the latter. Berg and Janke~\cite[preprint, (5)--(7)]{BJ}
+use the two crossings of a fixed fraction of an observable's peak height to delimit a
+reweighting interval. Our $\chi_L=L^3\Var(m)$ uses the signed magnetization and increases
+strictly for $\beta\ge0$. For all sufficiently large $L$, \eqref{eq:width} selects a single
+crossing on the high-temperature side, at half the critical value in the same box.
+
+Balog, Ran\c{c}on and Delamotte~\cite[arXiv v2, Fig.~1]{BRD} compare numerical distributions
+on periodic cubes on both sides of criticality. Their signed length ratio is positive on the
+high-temperature side. Our coordinate $s_L=(\beta_L-\bc)/w_L$ is negative there.
+We do not identify it with a length ratio. The critical normalization
+of Sahu, Delamotte and Ran\c{c}on~\cite[preprint, (50)]{SDR} gives $m/\sqrt{\E_{L,\bc}m^2}=X_L$.
+Lopes Cardozo and Holdsworth~\cite[preprint, (2)--(3)]{LCH} use the standard deviation at the observation
+temperature in their scaling form. Zheng and Trimper~\cite[preprint, Fig.~1]{ZT} compare
+standardized magnetization data for the three-dimensional Ising model at two temperatures
+with $L=32$ in both cases.
+The reply by Bramwell et al.~\cite{Reply} discusses the size dependence of the chosen
+temperature. In Theorem~\ref{th:main} the standardized law determines the limiting
+scaled temperature.
+
+In two dimensions Camia, Garban and Newman~\cite{CGN1} construct the critical planar magnetization
+field. Bayraktaroglu and Izyurov~\cite[Theorem~13]{BI} treat critical torus correlations at
+separated points.
+
+For the nearest-neighbor Ising torus in $d>4$, Liu, Panis and Slade~\cite[Corollary~1.3 and
+Theorem~1.4]{LPS} give susceptibility bounds and a fourth moment ratio bounded away from three
+at a particular $\bc-cL^{-d/2}$. Their Conjecture~1.5 concerns the full window in $d\ge4$.
+For the scalar hierarchical $|\varphi|^4$ model in $d\ge4$, Michta, Park and
+Slade~\cite[Theorem~1.2]{MPS} obtain a non-Gaussian limit whenever the window parameter tends
+to a finite real number. The block parameter must be sufficiently large and the positive
+coupling sufficiently small depending on that parameter. Both~\cite[Sec.~1.5.3]{MPS}
+and~\cite[after (1.21)]{LPS} discuss strict monotonicity of the fourth moment ratio along
+the scalar limiting profile, conjectural for the Ising torus.
+
+In three dimensions, for a translation-invariant ferromagnetic torus at zero field,
+Huang's one-bubble inequality~\cite[Theorem~1.1]{HB} gives
+\[
+  3-R\ \gtrsim\ \frac{\chi_L(\beta)^2}
+  {L^3\sum_{x\in\T_L}(\E_{L,\beta}\sigma_0\sigma_x)^2}\,.
+\]
+Growth of the log moment generating function gives the strict lower bound on
+the limiting fourth moment ratio. The strict upper bound also uses Lee--Yang
+theory. Growth and strict increase of the variance distinguish the standardized
+laws without any monotonicity assumption on the ratio.
+
+Huang~\cite[Theorem~1.1]{H} and Chang, Liu, Ma and Xu~\cite[Theorem~2.1]{CLMX} state convergence
+to a critical field on all of $\R^3$. Testing this field on a cube still leaves spins outside the
+cube. Periodic boundary conditions couple opposite faces at the observation scale. Even the local
+comparison in~\eqref{eq:dom} leaves a bounded density factor on a fixed fraction of the torus. In
+Section~\ref{sec:torus} we identify the conditional laws of every subsequential limit in small
+cubes and use overlapping cubes to show that the density relating two limits is constant.
+
+Goel~\cite{Thermal,Both} studies bulk thermal exponents on approaching the transition. The massive
+limit in~\cite[Theorems~1.1 and~1.2]{Mass} starts from infinite volume on the high-temperature
+side and uses the second-moment correlation length as unit. We use the bond comparison
+in~\cite[Lemma~3.1]{Mass} at criticality to analyze the periodic box on both sides of the
+transition.
+
+Goel~\cite[Sec.~2 and Lemma~4.2]{Particles} also compares the fully periodic cube with
+the bulk in two massive regimes. In this comparison only, write $1/R$ for the mesh, $u$ for
+the scaled field and $\ell$ for the integer side length in physical units. The error
+bounds decay exponentially in $\ell$ but do not vanish as $R\to\infty$ at fixed $\ell$.
+As $\beta\uparrow\bc$ from below, $R$ is the zero-field
+second-moment correlation length $\xi$ rounded to the nearest integer. The lattice
+field is $u/\sqrt{R^3\chi_\infty(\beta)}$, with $u\in\R$ fixed and $\chi_\infty$ the
+bulk susceptibility at zero field. At $\beta=\bc$ the field is $u/S_R$
+with fixed $u\ne0$ and $S_R$ as in~\eqref{eq:scales} below.
+
+For sufficiently large $\ell,R$ in either regime, consider a bounded observable $G$
+whose support lifts to a box of span at most $2\ell/3$ in each coordinate.
+Its two expectations differ by at most $Ce^{-c\ell}\|G\|_\infty$.
+The total magnetization involves the entire cube.
+
+For the whole cube we can instead use the trace estimate
+in~\cite[(4.1), Lemma~4.3 and Sec.~4.4]{Particles}. Write $A_u(\ell)$ for the log
+partition function at lattice side $R\ell$ and $p_u$ for the bulk pressure per site
+at the same lattice parameters. When each period is $\ell$ or $2\ell$, the normalized
+transfer trace lies between $1$ and $1+e^{-c\ell}$. Use the axis to be doubled as
+time. The cross section stays fixed, so the Perron term in the logarithm doubles.
+For a box $B$ and the box $B'$ obtained by doubling that period, the quotient
+$Z(B)^2/Z(B')$ is often called the Gu--Wen ratio $X_1$~\cite[arXiv v2, (17)]{GW}.
+For the rectangular torus see~\cite[arXiv v2, left side of (II.3)]{GWd}.
+The same trace quotient appears in Wosiek~\cite[preprint, p.~2, (3)]{Wosiek}
+for a single transfer step.
+Doubling the three periods in turn gives
+$A_u(2\ell)=8A_u(\ell)+O(e^{-c\ell})$. At fixed mesh, coupling and field, the
+thermodynamic limit~\cite[Theorem~3.6]{FV} thus gives
+\[
+ A_u(\ell)-(R\ell)^3p_u
+ =\sum_{j\ge0}\frac{8A_u(2^j\ell)-A_u(2^{j+1}\ell)}{8^{j+1}}
+ =O(e^{-c\ell}).
+\]
+For doubling a single period at zero field above the critical temperature
+see~\cite[Sec.~2.2, p.~4, proof of (2.3)]{Scatter}. The three-direction calculation
+appears in lattice gauge theory~\cite[Propositions~18.15 and~19.4]{YM3II}
+and its planar counterparts in~\cite[proof of Lemma~4.1]{JK}, \cite[Lemma~3.1 and Sec.~6.1]{OPole}
+and~\cite[Sec.~8.1, Proposition~1(d)--(e)]{Ursachi}.
+
+On the high-temperature side, subtraction at $u$ and zero gives
+$A_u(\ell)-A_0(\ell)=(R\ell)^3(p_u-p_0)+O_u(e^{-c_u\ell})$.
+By spin symmetry and~\cite[Theorem~1.2]{Mass}, $R^3(p_u-p_0)$ tends to the integral
+of the limiting scaled bulk magnetization from zero to $|u|$. Indeed, in the units
+of that theorem the upper endpoint is $|u|(\xi/R)^{3/2}\to|u|$, and the convergence
+of the magnetization is locally uniform. At $\bc$ we can still subtract the
+estimates for two fixed nonzero scaled fields, but the trace bound does not
+cover the zero-field denominator.
+
+\subsection{Two critical scales}
+
+To analyze~\eqref{eq:width} we first use only the critical law on the full lattice. A weighted
+spin sum sets the magnetic scale. The thermal scale measures how well spins outside a ball predict
+a bond at its center.
+
+Write~$\Pc$ for the infinite-volume critical law, $\Ec$ for its
+expectation and $\pi_L=\Prob_{L,\bc}$. We use $\pi_L F$ for the integral
+of $F$ under $\pi_L$. We write $|\cdot|$ for Euclidean length. Let $\proj_{x,R}$ denote conditional expectation
+given the spins outside the open Euclidean ball of radius $R$ about $x$,
+under the critical law in use. For $e_0=\{0,e_1\}$, where $e_1$ is the
+first coordinate vector, set for $R\ge4$
+\begin{equation}\label{eq:scales}
+ \begin{aligned}
+ S_R&=\norm{\sum_{x\in\Z^3}e^{-|x/R|^2}\sigma_x}_{L^2(\Pc)},
+ & b_R&=R^3/S_R,\\
+ d_R&=\norm{\proj_{0,R}(\sigma_{e_0}-\Ec\sigma_{e_0})}_{L^2(\Pc)},
+ & \tau_R&=R^3d_R .
+ \end{aligned}
+\end{equation}
+The Gaussian normalization is Huang's~\cite[(1.1)]{H}. Goel uses it in the comparison
+with the two-point sum~\cite[(1.3)--(1.5)]{Thermal} and uses the single-bond prediction
+norm $d_R$ to locate the thermal scale~\cite[Sec.~3, pp.~12--15]{Mass}.
+Use $S_R=S_4$ and $d_R=d_4$ for $1\le R<4$. At these radii still set $b_R=R^3/S_R$ and
+$\tau_R=R^3d_R$. The spin and energy
+scaling dimensions $\ds,\de$ satisfy
+\begin{equation*}
+ \tfrac12<\ds<\tfrac34,\qquad 2\ds<\de<3,\qquad
+ y_h=3-\ds,\quad y_t=3-\de .
+\end{equation*}
+The scales $S_R$ and $\tau_R$ are regularly varying with indices $y_h$ and $y_t$,
+respectively, by~\eqref{eq:spin} and Lemma~\ref{lem:units}.
+
+For the infinite lattice at $\bc-t$, let $N(t)$ be the first integer radius at which two-point
+stability fails at a fixed sufficiently small tolerance. Goel~\cite[Proposition~3.3 and
+Theorem~7.1]{Mass} gives $t\tau_{N(t)}\asymp1$ and shows that $N(t)$ is comparable to the second-moment
+correlation length as $t\downarrow0$, with constants depending on the tolerance.
+On the torus we obtain a limit for $\tau_Lw_L$ and identify the limiting laws throughout
+the window.
+
+The parameters~$z$ and~$h$ measure the inverse temperature shift and the magnetic tilt. For real~$z,h$ set
+\begin{equation}\label{eq:Lambda}
+ \Lambda_L(z,h)=\log\E_{L,\bc+z/\tau_L}e^{h M_L/S_L},
+ \qquad V_L(z)=\partial_h^2\Lambda_L(z,0)
+ =\frac{L^3}{S_L^2}\chi_L(\bc+z/\tau_L).
+\end{equation}
+
+At $\beta_L=\bc+s_Lw_L$ we have $z=s_L\tau_Lw_L$ and $X_L=(M_L/S_L)/\sqrt{V_L(0)}$.
+Analytic convergence lets both arguments of $\Lambda_L$ vary with $L$. A relative lower bound
+on the slope of $V$ will locate the half-height point. To distinguish standardized laws we compare the
+effect of temperature with the leading growth in the field.
+
+\begin{lemma}[Estimates in critical units]\label{lem:limits}
+As $L\to\infty$, $S_L,\tau_L\to\infty$. The functions $\Lambda_L$
+converge to a real analytic $\Lambda$ locally uniformly on $\R^2$,
+together with every fixed partial derivative. For
+$V(z)=\partial_h^2\Lambda(z,0)$ and a constant~$c>0$ independent of~$z$,
+\begin{equation}\label{eq:slope}
+ V(0)>0,\qquad V'(z)\ge\frac{c}{1+|z|}V(z)\qquad(z\in\R).
+\end{equation}
+For~$h\ge1$ and~$|z|\le K<\infty$, with positive constants~$c,C$ independent of~$K$ and a constant~$C_K$ depending only on~$K$,
+\begin{equation}\label{eq:largefield}
+ c h^{3/y_h}\le\Lambda(0,h)\le C h^{3/y_h},\qquad
+ |\Lambda(z,h)-\Lambda(0,h)|\le C_K h^{\de/y_h}.
+\end{equation}
+\end{lemma}
+
+\subsection{How the estimates fit together}
+
+At a fixed fraction of the system size we need joint limits of exterior predictions of
+individual spins and bonds. Their conditioning regions may overlap.
+Section~\ref{sec:prediction} approximates these predictions by functions of the same periodic
+critical field.
+
+\paragraph{Cancellation of the thermal terms.}
+Write~$\mathcal E_L$ for the sum of the bonds centered under~$\pi_L$. Exponential tilting gives
+\begin{equation*}
+ \Lambda_L(z,h)=
+ \log\frac{\pi_L\exp(z\mathcal E_L/\tau_L+h M_L/S_L)}
+               {\pi_L\exp(z\mathcal E_L/\tau_L)}\,.
+\end{equation*}
+Both partition functions contain the same purely thermal contributions. In
+Sections~\ref{sec:expansion} and~\ref{sec:iteration} we eliminate short scales in both functions
+at once. Spin reversal forces the change in each scalar term to start at second order in the
+magnetic tilt. At each scale $r$ before we stop, \eqref{eq:even} and~\eqref{eq:cost}
+bound this change by a constant times $(L/r)^3 h^2(S_r/S_L)^2$. Since $2y_h>3$,
+the squared scale ratio outweighs the number of blocks $(L/r)^3$ even with the
+small loss in the exponent in~\eqref{eq:ratios}.
+
+At an intermediate scale the errors with two magnetic factors are already summable.
+Section~\ref{sec:limit} keeps the remaining thermal error inside a difference of log ratios
+and estimates it at a coarser scale. This reduces the limit to averages of the critical
+predictions. Stopping at a fraction of order $h^{-1/y_h}$ gives both upper bounds
+in~\eqref{eq:largefield}. For the matching lower bound at criticality we use spin sums in
+disjoint cubes and the Griffiths inequalities.
+\paragraph{Growth in the field.}
+The leading power in~\eqref{eq:largefield} also occurs in the bulk. For the infinite-volume
+pressure $P$ at $\bc$, Goel~\cite[Theorem~1.3, (1.4)]{Field} obtains
+$R^3[P(t/S_R)-P(0)]\to C t^{3/y_h}$ for $t>0$ with $C>0$.
+This bulk estimate would also give the critical upper bound by a covering argument.
+Fix $L$. On the cover $\T_{kL}\to\T_L$ for integers $k\ge2$, the magnetization
+per site is at least that on the base at
+each nonnegative field~\cite[Theorem~6.9 and proof of Corollary~6.11]{Watanabe}.
+Integrate from zero to the same lattice field $h/S_L$ on both tori, then let
+$k\to\infty$ using~\cite[Theorem~3.6]{FV}. This gives
+\[
+ \Lambda_L(0,h)\le L^3[P(h/S_L)-P(0)]\qquad(h\ge0).
+\]
+Letting $L\to\infty$ at fixed $h>0$ gives $\Lambda(0,h)\le C h^{3/y_h}$.
+Under the assumptions of Theorem~\ref{th:main}, Section~\ref{sec:limit} proves both
+upper bounds in~\eqref{eq:largefield} without this bulk estimate.
+
+If the two-point exponent
+$\eta=2\ds-1$ exists, the critical isotherm relation of Li, Mei and Xia~\cite[Corollary~1.2]{LMX}
+gives $1+1/\delta=3/y_h$. In the ordered phase on $\Z^3$, Goel~\cite[Theorem~1.1(i)]{Beta} gives
+$m_+(\bc+t)=t^{\ds/y_t+o(1)}$ as $t\downarrow0$ for the spontaneous magnetization.
+The zero-field mean on our finite torus vanishes throughout the window.
+
+At criticality in two dimensions, Camia, Garban and Newman~\cite[Proposition~2.2]{CGN2}
+obtain a log moment generating function asymptotic to $b h^{16/15}$ for the unit
+square with plus, minus or free boundary conditions.
+Under~their~Hypothesis~H (a unique periodic scaling limit with analytic density and the
+stated scaling properties), Camia, El Dakkak and Peccati~\cite[Theorem~5.1]{CEP} show that
+the difference between the periodic and bulk mean magnetizations in a square is absolutely
+integrable over fields from zero to infinity.
+
+In simulations of improved $\varphi^4$ models, Karsch, Neumann and
+Sarkar~\cite[preprint, (7)--(12)]{KNS} use a scaling form for the singular free energy density
+in terms of reduced temperature, external field and inverse side length.
+For large values of the order parameter, perturbative predictions for the rate
+function are given in~\cite[Sec.~V]{SDR} and~\cite[Sec.~III.C]{SahuTwo}.
+Balog, Delamotte and Ran\c{c}on~\cite[arXiv v3, (51)]{BDRtails} propose a term
+linear in the scaled temperature as a correction to the rate function. In~\eqref{eq:largefield}
+we estimate the change in the log moment generating function directly.
+A two-sided bound at criticality suffices because the cost
+of changing the temperature has strictly smaller order, uniformly for bounded~$z$.
+
+\paragraph{Strict response.}
+Finite-volume monotonicity alone gives only~$V'\ge0$ in the limit. To obtain~\eqref{eq:slope} we
+find a box in which a change of the bond strengths produces a definite change in the second moment
+of a spin sum. Section~\ref{sec:slope} compares the logarithmic derivative of this moment with
+that of the constant mode. The size of the box determines the factor~$(1+|z|)^{-1}$.
+
+\subsection{The half-height width and the limiting laws}
+
+\begin{proof}[Deduction of Theorem~\ref{th:main} from Lemma~\ref{lem:limits}]
+For $A\subset\T_L$ write $\sigma_A=\prod_{x\in A}\sigma_x$ and let $\sigma|_A$ denote the
+configuration on $A$. We use the Griffiths inequalities~\cite{KS}, in particular their periodic
+form~\cite[Chapter~3, Theorem~3.20]{FV}. For the zero-field ferromagnets used here
+with periodic or free boundary conditions, and in the full-lattice free limit,
+\begin{equation}\label{eq:gks}
+ \E\sigma_A\ge0,\qquad \Cov(\sigma_A,\sigma_D)\ge0 .
+\end{equation}
+
+\step{The width}
+For $\beta\ge0$,
+\begin{equation*}
+ \chi_L'(\beta)
+ =L^{-3}\sum_{x,y\in\T_L}\sum_{e\in E_L}
+          \Cov_{L,\beta}(\sigma_x\sigma_y,\sigma_e)>0 ,
+\end{equation*}
+since the terms with $e=\{x,y\}$ equal $1-(\E_{L,\beta}\sigma_e)^2>0$.
+As the pointwise limit of the finite-volume variances~$V_L$, the function~$V$ is nonnegative.
+Thus~\eqref{eq:slope} makes it nondecreasing. A zero would force
+$V$ to vanish on a half-line and hence everywhere by analyticity.
+Integrating $(\log V)'(z)\ge c/(1+|z|)$ gives
+\begin{equation*}
+ V(-z)\le V(0)(1+z)^{-c},\qquad V(z)\ge V(0)(1+z)^c\quad(z\ge0).
+\end{equation*}
+Thus $V'>0$ and $V(\R)=(0,\infty)$. Let $V(-u)=V(0)/2$. For
+$0<\epsilon<u$ and large $L$, both trial inverse temperatures are
+positive and~$V_L(-u-\epsilon)<V_L(0)/2<V_L(-u+\epsilon)$.
+Since~$V_L(z)/V_L(0)=\chi_L(\bc+z/\tau_L)/\chi_L(\bc)$, strict monotonicity gives a unique
+solution of~\eqref{eq:width}. The two trial points bracket~$-\tau_Lw_L$, so
+\begin{equation}\label{eq:convert}
+                   \tau_L w_L\longrightarrow u .
+\end{equation}
+Since $\tau_L\to\infty$, the window width $w_L$ tends to zero.
+
+\step{Convergence of the laws}
+For $s_L\to s$, Lemma~\ref{lem:limits} and \eqref{eq:convert} give
+\begin{equation}\label{eq:law}
+ \log\E_{L,\bc+s_Lw_L}e^{hX_L}
+ =\Lambda_L\!\left(s_L\tau_Lw_L,\frac h{\sqrt{V_L(0)}}\right)
+ \longrightarrow\Lambda\!\left(us,\frac h{\sqrt{V(0)}}\right).
+\end{equation}
+For each~$t>0$, use~\eqref{eq:law} at~$\pm 2t$ and the inequality~$e^{2t|x|}\le e^{2tx}+e^{-2tx}$.
+The resulting uniform bound on~$\E_{L,\bc+s_Lw_L}e^{2t|X_L|}$ gives tightness and uniform
+integrability of~$e^{t|X_L|}$ and every fixed power of~$|X_L|$. Each subsequential limit therefore
+has the moment generating function prescribed by~\eqref{eq:law}, which determines its law. This
+proves~\eqref{eq:main}. Spin flip gives symmetry, and~$v(s)=V(us)/V(0)$
+proves the assertions on the variance.
+
+\step{Dependence on temperature after standardization}
+For each fixed~$z$, use~$\de<3$ and~$1<3/y_h<2$ in~\eqref{eq:largefield} to obtain
+\begin{equation}\label{eq:growth}
+ \lim_{h\to\infty}\frac{\Lambda(z,h)}{\Lambda(0,h)}=1,\qquad
+ \lim_{h\to\infty}\frac{\Lambda(z,h)}h=\infty,\qquad
+ \lim_{h\to\infty}\frac{\Lambda(z,h)}{h^2}=0 .
+\end{equation}
+If the standardized laws at $s<t$ agreed, then
+$Z_t\stackrel{\rm law}{=}\lambda Z_s$ with $\lambda=\sqrt{v(t)/v(s)}>1$. By~\eqref{eq:law},
+convexity and~$\Lambda(us,0)=0$,
+\begin{equation*}
+ \Lambda(ut,h)=\Lambda(us,\lambda h)\ge\lambda\Lambda(us,h)>0
+ \qquad(h>0),
+\end{equation*}
+where strict positivity follows from the positive variance and symmetry. Dividing
+by~$\Lambda(us,h)$ and applying the first limit in~\eqref{eq:growth} at both temperatures gives a
+contradiction.
+
+\step{The fourth moment}
+Equality in $\E Z_s^4\ge v(s)^2$ would give
+$|Z_s|=\sqrt{v(s)}$ almost surely. Then
+$\log\E e^{hZ_s}\le |h|\sqrt{v(s)}$, contrary to \eqref{eq:growth}.
+
+Following~\cite[Definition~6]{NewmanWu}, call a law of Lee--Yang type if it is symmetric,
+has a finite exponential moment of the square for some positive
+coefficient, and all zeros of its moment generating function lie on
+the imaginary axis. In finite volume at zero field and $\beta\ge0$,
+every positive multiple of $M_L$ has this property. Let $N_+$ count plus spins.
+Apply the one-variable Lee--Yang circle theorem~\cite[Appendix~II, (56)--(57)]{LeeYang}
+with weights $e^{-2\beta}$ on bonds and one on nonedges. Weights equal to one are
+allowed by continuity from below in the monic polynomial. Dividing by its value
+at one gives $p(u)=\E_{L,\beta}u^{N_+}$, whose zeros thus lie on the unit circle.
+For $a>0$ the transform of $aM_L$ is $e^{-aL^3 h}p(e^{2ah})$.
+
+If $\E e^{aY^2}<\infty$ for some $a>0$, the entire transform is bounded by $(\E
+e^{aY^2})\exp(|h|^2/(4a))$. Thus Newman's theorem~\cite[Theorem~3]{Newman} gives, for any
+$Y$ of Lee--Yang type,
+\begin{equation}\label{eq:cumulants}
+   \E Y^4\le 3(\E Y^2)^2,
+   \qquad\text{with equality only for a possibly degenerate Gaussian law}.
+\end{equation}
+The class is closed under weak convergence
+\cite[Theorem~7]{NewmanWu}. Since $\bc+s_L w_L>0$ eventually,
+$Z_s$ is of Lee--Yang type. Its variance is positive, and
+\eqref{eq:law} and \eqref{eq:growth} give
+$\log \E e^{hZ_s}=o(h^2)$ as $h\to\infty$.
+Thus equality in~\eqref{eq:cumulants} is impossible.
+\end{proof}
+
+
+\paragraph{Ratios of scales.}
+For fixed $\lambda>0$ and $m=\lfloor\lambda L\rfloor$, we also have
+\[
+  \frac{w_m}{w_L}\longrightarrow\lambda^{-y_t},\qquad
+  \frac{\chi_m(\bc)}{\chi_L(\bc)}\longrightarrow\lambda^{2y_h-3}.
+\]
+Indeed, $\tau_L w_L\to u>0$ by~\eqref{eq:convert} and
+$\chi_L(\bc)=L^{-3}S_L^2 V_L(0)$ with $V_L(0)\to V(0)>0$.
+Apply~\eqref{eq:spin} and Lemma~\ref{lem:units} to $S$ and $\tau$, respectively. Since
+$m/L\to\lambda$, one may squeeze $S_m$ and $d_m$ between their values at $(\lambda\pm\epsilon)L$
+by monotonicity, then use $\tau_m=m^3d_m$. These ratios require no pure power asymptotics.
+
+The numerical quotient method of Ballesteros et al.~\cite[preprint, (6) and (10)]{Ball}
+uses the same susceptibility. They choose a common temperature for the two sizes by
+matching the ratio of the correlation lengths to the ratio of the side lengths.
+We evaluate both susceptibilities at $\bc$.
+
+For $0<\beta<\bc$, summing the periodization bound of~\cite[Proposition~1.7]{LPS}
+in any dimension gives $\chi_L(\beta)\le\chi_\infty(\beta)$, where $\chi_\infty$
+is the full-lattice two-point sum. Br\'ezin~\cite[(1) and (4)]{Bre} relates normalization
+by the bulk value at the same temperature to scaling in the thermal variable
+$tL^{1/\nu}$ for reduced temperature $t$. Campbell and Lundow~\cite[arXiv v3, (70)--(71) and (84)]{Camp} fit
+the high-temperature ratio $\chi_L(\beta)/\chi_\infty(\beta)$. In~\eqref{eq:width} we
+normalize by $\chi_L(\bc)$, the critical susceptibility in the same box. The slope
+of this normalized curve at $\bc$ is
+$\left.\partial_\beta\log\chi_L(\beta)\right|_{\beta=\bc}$.
+Campbell and Lundow~\cite[arXiv v3, (62) and Fig.~2]{Camp} measure this slope
+at their estimate of $\bc$.
+
+For $\beta>0$ and integers $k\ge2$, Watanabe~\cite[Corollary~6.8]{Watanabe} gives
+$\chi_{kL}(\beta)>\chi_L(\beta)$. Indeed, reduction modulo $L$ is a connected $k^3$-sheeted
+cover, and translation invariance identifies each susceptibility with a single row sum.
+The limits above quantify the critical ratio for every $\lambda>0$ and also compare widths.
+\section{The critical field on the torus}\label{sec:torus}
+
+We first compare two possible limits after adding independent white noise. The comparison will
+give equivalence of measures. We then identify the conditional laws in small cubes and use a
+variance inequality to prove uniqueness.
+
+Section~\ref{sec:fieldbounds} uses Huang's full-lattice field limit, including
+$\tfrac12<\ds<\tfrac34$ from~\cite[Theorem~1.1, part~2]{H}, and two-point bounds.
+The conditional comparison~\eqref{eq:odds} must hold
+uniformly on free subgraphs with weakened bonds, arbitrary finitely supported real fields
+and additional pinned spins. We use Huang's estimates for noisy observations and their finite
+partitions in Sections~\ref{sec:noisy} and~\ref{sec:collar}, and strong convergence of the
+spin prediction in Section~\ref{sec:joint}. Section~\ref{sec:bondinputs} gives the thermal
+dimension $2\ds<\de<3$ and bond estimates from Goel~\cite{Thermal,Mass}.
+
+Two finite results enter independently of these critical inputs. We apply the maximal
+correlation and variance bounds of~\cite[Lemmas~3.1 and~3.2]{Dynamics} to conditional laws
+on the torus below. In Section~\ref{sec:expansion} we apply the connected expansion
+of~\cite[Lemma~38.2]{H} to a finite list of overlapping supports.
+
+On $\T^3=\R^3/\Z^3$ let $\phi_L^{\per}$ be constant on the cells
+$C_x=L^{-1}(x+[0,1)^3)$, with value $b_L\sigma_x$ on $C_x$.
+Write $\phi_L$ for the same field on $\R^3$ under $\Pc$.
+In particular,
+\begin{equation*}
+ \phi_L^{\per}(f)=b_L\sum_{x\in\T_L}\sigma_x\int_{C_x} f(u)\dd u,
+ \qquad \phi_L^{\per}(1)=M_L/S_L .
+\end{equation*}
+A cylinder function of a field is a function of finitely many of
+its integrals against test functions.
+We take observables in variance identities and squared differences to be real. Projection and norm
+estimates extend to complex observables by taking real and imaginary parts. Products in analytic
+expansions are algebraic.
+
+\begin{lemma}[The periodic critical field]\label{lem:periodic}
+Under $\pi_L$, $\phi_L^{\per}$ converges in law in $H^{-3}(\T^3)$ to
+a field $\Phi_{\per}$. The convergence holds jointly for every finite
+collection of $L^2(\T^3)$ tests, and
+\begin{equation}\label{eq:critvar}
+ \lim_{L\to\infty}\pi_L[(M_L/S_L)^2]
+       =\E[\Phi_{\per}(1)^2]\in(0,\infty).
+\end{equation}
+\end{lemma}
+
+\subsection{Local comparison and tightness}\label{sec:fieldbounds}
+
+We use Huang's full-space convergence theorem~\cite[Theorem~1.1]{H}, with the normalization
+of~\eqref{eq:scales}. The field tested by $S_R^{-1}\sum_x f(x/R)\sigma_x$ converges in law and in
+joint
+moments on Schwartz tests to a translation-invariant
+field $\Phi$. Its two-point kernel and dilation law are
+\begin{equation*}
+ \E[\Phi(x)\Phi(y)]=c_\sigma |x-y|^{-2\ds},\qquad
+ \Phi(\lambda^{-3}f(\cdot/\lambda))
+       \ \stackrel{\rm law}{=}\ \lambda^{-\ds}\Phi(f),
+ \qquad c_\sigma>0 ,
+\end{equation*}
+where the first equality is distributional and the second holds jointly.
+\par Write $G_{\mathrm c}(x)=\Ec(\sigma_0\sigma_x)$. We use the pointwise and summed comparisons
+in~\cite[(3.9) and the proof of Lemma~3.4]{H}, with the coarse power bounds
+in~\cite[Corollary~5.5]{H}. In the notation of~\cite[Section~1.1, (1.3)--(1.5)]{Thermal},
+$R^{-3}\sum_{|x|_\infty\le R}G_{\mathrm c}(x)$ is $A_R$. In our units,
+\begin{equation}\label{eq:spin}
+ G_{\mathrm c}(x)\asymp b_{1\vee|x|_\infty}^{-2},\qquad
+ \sum_{|x|_\infty\le R}G_{\mathrm c}(x)\asymp R^3b_R^{-2},
+ \qquad \frac{S_{\lambda R}}{S_R}\longrightarrow\lambda^{y_h}.
+\end{equation}
+For the last assertion take $g(u)=e^{-|u|^2}$ as in~\cite[p.~3, after (1.4)]{Thermal}.
+The squared ratio is the second moment of
+$S_R^{-1}\sum_x g(x/(\lambda R))\sigma_x$. By Schwartz moment convergence its limit is
+\[
+  c_\sigma\iint_{\R^3\times\R^3}
+   \frac{g(x/\lambda)g(y/\lambda)}{|x-y|^{2\ds}}\,\dd x\,\dd y
+   =\lambda^{6-2\ds}\E\Phi(g)^2=\lambda^{2y_h}.
+\]
+Here $\E\Phi(g)^2=1$ by normalization. Since $G_{\mathrm c}\ge0$, $S_R$ is
+nondecreasing. A finite mesh in $\lambda$ gives uniform convergence
+on compact subintervals of $(0,\infty)$. Iteration at ratio two gives,
+for $\gamma>0$ and $1\le r\le R$,
+\begin{equation}\label{eq:bpower}
+ c_\gamma(r/R)^{\ds+\gamma}
+ \le b_r/b_R\le C_\gamma(r/R)^{\ds-\gamma}.
+\end{equation}
+
+Indeed, beyond a fixed radius the dyadic ratios lie between $2^{\ds-\gamma}$ and $2^{\ds+\gamma}$.
+The residual ratio in $[1,2]$ and the steps below that radius cost only a bounded factor.
+
+\paragraph{Changing the boundary.}
+Let $A$ lie in a cube of radius $r\ge1$ and $D$ outside the concentric cube of radius $R\ge C_0r$.
+For finite sets, write $p$ for their joint spin law and $p_A,p_D$ for its marginals. Huang's
+conditional odds estimate~\cite[Corollary~14.10, (14.21)]{H} and~\eqref{eq:spin} give, for
+assignments of positive marginal probability,
+\begin{equation}\label{eq:odds}
+ \left|\log\frac{p(\alpha,\delta)}
+             {p_A(\alpha)p_D(\delta)}\right|\le C b_r/b_R .
+\end{equation}
+For disjoint $A,D$ with $\operatorname{diam}_\infty A\le C_1\dist_\infty(A,D)$
+the right side can be replaced by $C(C_1)$. For infinite sets the ratio denotes the density
+relative to the product of the marginals and the bound holds almost surely. Both estimates
+have the uniformity in fields and pins stated above. For a Euclidean exterior one can use
+the maximum-norm exterior at $R/\sqrt3$, at a bounded cost by~\eqref{eq:bpower} when the
+radii are sufficiently separated.
+
+We transfer the comparison using a common separating shell as in the proof
+of~\cite[Corollary~4.6]{Dynamics}. Let $A\subset I$ and let $D$ be disjoint from $I$ and contain
+its outer vertex boundary. Lift $I\cup D$ to one lattice box. Suppose two models
+agree on the fields and pins in $I$ and on every coupling incident to $I$, including
+those from $I$ to $D$. Given the spins on $D$, their laws in $I$ then coincide.
+For this comparison take $0\le J_e\le\bc$ in the box. Apply~\eqref{eq:odds} in the free
+box with the interior pins retained and the spins on $D$ free to vary. For any assignment
+on $A$ of positive probability, its conditional probabilities at two boundary values differ
+by a factor of at most $e^{2u}$, with $u$ either bound above. This also holds after mixing
+over any two boundary laws.
+Thus for comparable diameter and clearance,
+\begin{equation}\label{eq:dom}
+ e^{-C}\le \frac{\mathrm d(\pi_L|_A)}{\mathrm d(\Pc|_A)}\le e^C .
+\end{equation}
+For $A$ in a cube of radius $1\le r\le cL$, with $c>0$ fixed sufficiently small,
+take the clearance of order $L$. Then the density differs from one by at most $C b_r/b_L$.
+This argument also applies after conditioning on pins or changing
+fields outside the common box.
+
+\paragraph{Second moments and tightness.}
+
+For sums over lattice cubes we take the sites in a half-open axis-parallel cube, including for
+side one. For such a cube $Q$ of side $1\le r\le L/8$, \eqref{eq:dom} and
+\eqref{eq:spin} give
+\begin{equation*}
+ \pi_L\left[\left(\sum_{x\in Q}\sigma_x\right)^2\right]
+ \asymp\sum_{x,y\in Q}G_{\mathrm c}(x-y)
+ \asymp r^6 b_r^{-2}=S_r^2 .
+\end{equation*}
+For the lower bound take $x$ in the middle half and
+$|y-x|_\infty\le r/4$. For bounded $r$ the diagonal terms suffice. A bounded cover by such cubes of side
+comparable to $L$, the triangle inequality and nonnegative correlations
+give $\pi_L M_L^2\asymp S_L^2$. Using the row sum of the two-point
+matrix and Jensen's inequality,
+\begin{equation}\label{eq:L2}
+ \pi_L|\phi_L^{\per}(f)|^2
+ \le b_L^2\chi_L(\bc)\sum_x\left|\int_{C_x}f\right|^2
+ \le \frac{\pi_L M_L^2}{S_L^2}\|f\|_2^2\lesssim\|f\|_2^2 .
+\end{equation}
+
+The matrix has nonnegative entries and constant row sum $\chi_L(\bc)$, which bounds its operator
+norm. The cell volumes contribute $L^{-3}$ in Jensen's inequality.
+
+On bounded sets the full-space bound follows from \eqref{eq:spin}.
+For $f\in C_c^\infty(\R^3)$ choose $g\in C_c^\infty(\R^3)$, $g\ge0$,
+with $|L^3\int_{C_x}f-f(x/L)|\le L^{-1}g(x/L)$. Expanding the even
+moments and using nonnegativity of spin correlations gives
+\begin{equation*}
+ \left\|\phi_L(f)-\frac1{S_L}\sum_x f(x/L)\sigma_x\right\|_{2p}
+ \le \frac1L\left\|\frac1{S_L}\sum_x g(x/L)\sigma_x\right\|_{2p}
+ =O_{f,p}(L^{-1}) .
+\end{equation*}
+Summing \eqref{eq:L2} over Fourier modes with weights $(1+|m|^2)^{-2}$
+bounds $\pi_L\|\phi_L^{\per}\|_{H^{-2}}^2$ uniformly. Compact embedding
+gives tightness in $H^{-3}$, and \eqref{eq:L2} extends joint convergence
+along each convergent subsequence to~$L^2$ tests. Applying the finite-volume case of~\eqref{eq:cumulants}
+to $M_L/S_L$ at $\bc$ gives
+$\pi_L[(M_L/S_L)^4]\le 3(\pi_L[M_L^2]/S_L^2)^2\lesssim1$.
+The squares are therefore uniformly integrable, giving~\eqref{eq:critvar} once uniqueness is proved.
+\subsection{Equivalence of subsequential limits}\label{sec:noisy}
+
+To combine comparisons on several local lifts we observe a noisy field. Its likelihood changes the
+magnetic field linearly in the observations, so we can compare the resulting conditional
+probabilities uniformly in the noise level.
+
+Let $\nu,\nu'$ be two subsequential limits. We first prove
+\begin{equation}\label{eq:equiv}
+                    e^{-C}\nu\le\nu'\le e^C\nu .
+\end{equation}
+Observe~$Y_L=W+\sqrt t\,\phi_L^{\per}$ for $t>0$, with $W$
+independent white noise on~$\T^3$. Partition $\T^3$ into $m^3$ half-open cubes
+$Q_i$ of side $1/m$, in a fixed order, with $m=40$. Put
+\begin{equation*}
+ D_i=\bigcup_{\substack{j<i\\
+                  \overline Q_j\cap\overline Q_i\ne\varnothing}}Q_j .
+\end{equation*}
+Lift~$D_i\cup Q_i$ to neighboring cubes in~$\R^3$. Compare the two kernels
+\begin{equation*}
+ \begin{aligned}
+ J_{L,i}&=\mathcal L(Y_L|_{Q_i}\mid Y_L|_{\cup_{j<i}Q_j}),\\
+ K_{L,i}&=\mathcal L((W+\sqrt t\,\phi_L)|_{Q_i}
+                          \mid (W+\sqrt t\,\phi_L)|_{D_i}) .
+ \end{aligned}
+\end{equation*}
+These kernels are evaluated at the same past observations wherever
+both are conditioned. An observation $y$ on $A$ gives the likelihood
+relative to white noise
+\begin{equation*}
+ \exp\left\{\sqrt t\,b_L\sum_x\sigma_x y(\one_{A\cap C_x})
+                       -\tfrac12 t b_L^2 |A|\right\}.
+\end{equation*}
+
+The squared norm of the signal is $t b_L^2|A|$ for every configuration. If $A$ cuts through a
+cell, the linear term uses only the observed portion.
+
+The two posteriors therefore have the same added fields in a
+$1/(2m)$-neighborhood of $Q_i$ for large $L$, even if a face cuts a cell.
+By the boundary comparison leading to \eqref{eq:dom} and independence
+of the unread noise,
+\begin{equation}\label{eq:kernel}
+ e^{-C_0}K_{L,i}\le J_{L,i}\le e^{C_0}K_{L,i},\qquad
+ e^{-C_0m^3}\rho_{L,t}\le\mathcal L(Y_L)\le e^{C_0m^3}\rho_{L,t},
+ \quad \rho_{L,t}=\prod_{i=1}^{m^3} K_{L,i}.
+\end{equation}
+The product is in observation order and $C_0$ is independent of $t$.
+
+For $A=D_i$ or $D_i\cup Q_i$, let $P_{L,A}$ and $P_A$ be the laws on
+the lift of $W+\sqrt t\,\phi_L$ and $W+\sqrt t\,\Phi$, respectively.
+Fix $t$ and apply~\cite[Section~15.2 and Lemma~15.4]{H} with $q=\sqrt t\,\one_A$ in a bounded box
+containing the lift. The densities converge in $L^2$ of white noise. Restriction to $A$ is a
+conditional expectation of densities and preserves this convergence by contraction. Hence
+$P_{L,A}\to P_A$ in total variation. Integer shifts of the lifts preserve the cell grid.
+
+Let $K_i$ be a conditional law of the observation on $Q_i$ given $D_i$
+under $P_{D_i\cup Q_i}$, extended arbitrarily on null histories. Then
+\begin{equation*}
+ \int \|K_{L,i}-K_i\|_{\rm TV}\dd P_{L,D_i}
+ \le \|P_{L,D_i\cup Q_i}-P_{D_i\cup Q_i}\|_{\rm TV}
+      +\|P_{L,D_i}-P_{D_i}\|_{\rm TV}\longrightarrow0 .
+\end{equation*}
+Indeed, insert $P_{D_i}K_i$ between $P_{L,D_i}K_{L,i}$ and
+$P_{L,D_i}K_i$. The kernels come from separate lifts. We only need an upper bound on
+the past marginal. By~\eqref{eq:kernel} and~\eqref{eq:dom}, since independent noise preserves domination,
+\[
+  (\rho_{L,t})_{D_i}\le e^{C_0m^3}\mathcal L(Y_L|_{D_i})
+     \le C e^{C_0m^3}P_{L,D_i}.
+\]
+Replace the kernels from last to first. At step $i$ the past still has its law under
+$\rho_{L,t}$, and the later kernels contract total variation. The cost is at most the mean
+kernel error under this marginal on $D_i$, hence $o(1)$. There are only $m^3$ replacements,
+so $\rho_{L,t}\to\prod_i K_i$ in total variation.
+
+We now remove the noise. Let~$X\sim\nu$, $X'\sim\nu'$ be independent of $W$. For every nonnegative
+bounded continuous cylinder~$F$ on Fourier modes, apply~\eqref{eq:kernel} to the observation
+divided by~$\sqrt t$. Both subsequences use the same limit of~$\rho_{L,t}$. At fixed~$t$ we obtain
+\begin{equation*}
+ \E F(X'+t^{-1/2}W)\le e^{2C_0m^3}\E F(X+t^{-1/2}W)
+ \quad\Longrightarrow\quad \nu' F\le e^{2C_0m^3}\nu F
+ \quad(t\to\infty).
+\end{equation*}
+Exchanging $\nu,\nu'$ proves \eqref{eq:equiv} since the Fourier coordinates
+generate the Borel $\sigma$-field.
+\subsection{A common conditional law inside each cube}\label{sec:collar}
+
+A spin configuration on a separating boundary may have very small probability. We need a relative
+error that survives conditioning on that configuration.
+
+In rescaled full-space coordinates, let~$F$ depend on spins in a fixed compact set and let~$H$
+depend on spins outside a bounded open neighborhood of that set. Between these regions take a thin
+neighborhood of a separating surface, at positive distance from both regions. We use
+Huang~\cite[Lemma~15.7 and Corollary~15.8, (15.24)]{H} in the following form. For
+each~$\epsilon>0$ there is a finite-valued observation~$W_0$ of the noisy field in this layer,
+chosen so that, on every sufficiently fine mesh and for all integrable~$F,H$,
+\begin{equation}\label{eq:screen}
+ \left|\Ec[(F-\mathcal K_L F)H]\right|
+ \le\epsilon\,\Ec|F|\,\Ec|H|,\qquad
+ \mathcal K_L F=\Ec[\Ec(F\mid W_0)\mid\sigma].
+\end{equation}
+The bins defining $W_0$ use finitely many box integrals and have
+positive Gaussian measure. In particular, with
+$p_w(\phi_L)=\Prob(W_0=w\mid\sigma)$,
+\begin{equation}\label{eq:bins}
+ \mathcal K_L F=\sum_w p_w(\phi_L)
+       \frac{\Ec[F p_w(\phi_L)]}{\Ec[p_w(\phi_L)]}.
+\end{equation}
+Each $p_w$ is a strictly positive bounded continuous function of the
+readings in the layer by Gaussian convolution. Formula \eqref{eq:bins}
+uses the same bins on both subsequences, by applying the estimate
+to their interlacing. For a related estimate on the full lattice in the interval of
+two-point stability, without pins or deleted bonds, see~\cite[Lemma~2.6, (2.8)]{Thermal}.
+
+Fix an open cube $U\subset\T^3$ of side less than $1/4$. Let
+$\F_{\rm out}$ be generated by smooth tests compactly supported in
+$\T^3\setminus\overline U$. For a continuous cylinder $F$ on smooth
+tests compactly supported in $U$, $|F|\le1$, we claim
+\begin{equation}\label{eq:common}
+       \E_\nu[F\mid\F_{\rm out}]=\E_{\nu'}[F\mid\F_{\rm out}].
+\end{equation}
+The null sets agree by \eqref{eq:equiv}.
+
+Take $\delta_j\downarrow0$. For fixed $j$ use a layer at distances between $\delta_j$ and
+$2\delta_j$ outside $U$ in a local lift. Choose the noise precision $t$ and bins
+in~\eqref{eq:screen} for $\epsilon=1/j$ before taking $L$ large. Retain the full-space
+coefficients in~\eqref{eq:bins} on the torus. Take a separating lattice boundary $D_{j,L}$ at
+distance $3\delta_j+O(1/L)$ and put $F_L=F(\phi_L)$ and
+$H=\one_{\{\sigma|_{D_{j,L}}=\eta\}}$. Divide by $\Ec H>0$ and apply
+the spatial Markov property to get
+\begin{equation*}
+ \begin{aligned}
+ \sup_\eta\left|\Ec[F_L-\mathcal K_LF_L\mid\sigma|_{D_{j,L}}=\eta]\right|
+ &\le1/j,\\
+ \left|\pi_L[(F_L-\mathcal K_LF_L)H_L]\right|&\le1/j
+ \end{aligned}
+\end{equation*}
+where the second bound holds on the torus for $|H_L|\le1$ supported
+beyond $D_{j,L}$.
+
+The factor $\Ec|H|$ cancels the probability of the assignment. Averaging out the noise leaves both
+terms measurable inside the boundary, so the two models use the same conditional integral for each
+$\eta$.
+
+At fixed $j$ the coefficients of \eqref{eq:bins} converge by full-space
+convergence and \eqref{eq:L2}. Thus along both torus subsequences
+$\mathcal K_L F_L$ converges jointly with fixed cylinder tests to the
+same function $Z_j$ of the readings in the layer, $|Z_j|\le1$.
+Take a weakly convergent subsequence $Z_j\rightharpoonup Z$ in
+$L^2(\nu+\nu')$. Each~$Z_j$ is~$\F_{\rm out}$-measurable by~\eqref{eq:L2} and approximation of the
+box indicators by smooth exterior tests. The corresponding closed subspace of~$L^2(\nu+\nu')$ is
+weakly closed, so~$Z$ is also~$\F_{\rm out}$-measurable. For each fixed
+continuous exterior cylinder $H$ of modulus at most one and
+$\lambda=\nu,\nu'$, first let $L\to\infty$ and then $j\to\infty$.
+Testing weak convergence against $H\,\mathrm d\lambda/\mathrm d(\nu+\nu')$
+gives
+\begin{equation*}
+  |\E_\lambda[(F-Z_j)H]|\le1/j\quad(j\text{ large}),\qquad
+  \E_\lambda[(F-Z)H]=0 .
+\end{equation*}
+A monotone class argument proves \eqref{eq:common}. For
+$f=\mathrm d\nu'/\mathrm d\nu$ this implies
+\begin{equation*}
+ \E_\nu[fFH]=\E_{\nu'}[H\E_\nu(F\mid\F_{\rm out})]
+     =\E_\nu[\E_\nu(f\mid\F_{\rm out})FH].
+\end{equation*}
+Since $\partial U$ has zero volume, smooth tests can be approximated
+in $L^2$ by sums of interior and exterior tests. By \eqref{eq:L2}
+the two families together generate the field. We conclude that
+$f=\E_\nu(f\mid\F_{\rm out})$ for every such $U$.
+\subsection{Overlapping blocks}
+
+The density~$f$ can be recovered after discarding the field in any one small cube. To show
+that~$f$ is constant it is enough to control total variance by the sum of the errors made by
+discarding one cube at a time. We will use this estimate on the lattice, where the conditional
+comparison is available with arbitrary exterior pins.
+
+To finish the proof of Lemma~\ref{lem:periodic}, we use the overlapping
+splits and local density comparison of Goel~\cite[Section~2.2 and Lemma~2.1]{Dynamics}.
+Only finitely many levels are needed. We claim that there are open cubes
+$U_1,\ldots,U_m$ as above, independent of the mesh, for which the following inequality
+holds for all large~$L$.
+\begin{equation}\label{eq:blocks}
+ \Var_{\pi_L} F\le C\sum_{j=1}^m
+ \pi_L\!\left[\Var_{\pi_L}(F\mid \sigma|_{\T_L\setminus LU_j})\right],
+ \qquad LU_j=\{x\in\T_L:x/L\in U_j\}.
+\end{equation}
+Indeed, starting from $\T^3$, split a rectangular region $A$ in its
+longest direction. The children are $A\setminus B$ and $A\setminus D$.
+For a full circle use opposite quarter arcs as the remainders $B,D$ in
+that direction. For a proper interval use the first and last quarters.
+Each proper arc has length at most $3/4$. After a fixed number of
+splits all leaves fit inside cubes of side less than $1/4$. Taking
+lattice points preserves separation of the remainders by at least $cL$.
+
+Condition on any configuration outside the current region. Write $p$
+for the conditional mass. Split $B$ into a bounded number of sets $B_\ell$
+of diameter small compared with $\dist_\infty(B,D)$. With previous
+assignments pinned, use the local comparison of \eqref{eq:dom} on
+a box about $B_\ell$ disjoint from $D$. Conditioning on $D$ changes
+only the mixture of boundary laws. Thus
+\begin{equation*}
+ \frac{p(b,d)}{p_B(b)p_D(d)}
+  =\prod_\ell\frac{p(b_\ell\mid b_{<\ell},d)}{p(b_\ell\mid b_{<\ell})}\ge c>0 .
+\end{equation*}
+
+The number of factors is bounded independently of~$L$. In each factor the pins on the exterior and
+on the earlier pieces of~$B$ occur in both conditional laws. This is the point at which uniformity
+in the pins enters the variance estimate.
+
+Apply the finite probability inequalities of~\cite[Lemmas~3.1 and~3.2]{Dynamics} under $p$.
+The lower bound on the joint marginal gives maximal correlation at most $1-c$ between
+the spins on $B$ and those on $D$. The blocks $A\setminus B$ and $A\setminus D$ cover $A$
+and have complements $B$ and $D$ in $A$. Hence
+\[
+ c\,\Var_p F\le
+ \E_p[\Var_p(F\mid\sigma|_B)]+\E_p[\Var_p(F\mid\sigma|_D)] .
+\]
+Write $\mathcal V(A)=\pi_L[\Var_{\pi_L}(F\mid\sigma|_{A^c})]$.
+Averaging over the exterior and using the tower property gives
+\begin{equation*}
+ \mathcal V(A)\le c^{-1}\{\mathcal V(A\setminus B)+\mathcal V(A\setminus D)\}.
+\end{equation*}
+Iterating costs only a fixed factor because the depth is bounded. Enlarging a leaf to~$LU_j$
+leaves fewer spins to condition on, so it can only increase the mean conditional variance. This
+gives~\eqref{eq:blocks}.
+
+By Section~\ref{sec:collar}, for every $\epsilon>0$ there are bounded
+continuous cylinders $Z,Z_j$ with $Z_j$ supported strictly outside
+$\overline U_j$ and
+\begin{equation*}
+ \|Z-f\|_{L^2(\nu)}+\max_j\|Z_j-f\|_{L^2(\nu)}<\epsilon .
+\end{equation*}
+
+The family is finite and each exterior test has positive clearance, so for large $L$ every
+$Z_j(\phi_L^{\per})$ is measurable outside $LU_j$.
+
+Apply \eqref{eq:blocks} to $Z(\phi_L^{\per})$ on the subsequence for $\nu$.
+Conditional variance is bounded by the mean square error of each
+exterior predictor, so
+\begin{equation*}
+ \Var_\nu Z\le C\sum_{j=1}^m\E_\nu|Z-Z_j|^2\le Cm\epsilon^2 .
+\end{equation*}
+Letting $\epsilon\downarrow0$ gives $\Var_\nu f=0$. As $\nu f=1$,
+$\nu'=\nu$. This proves Lemma~\ref{lem:periodic}.
+\hfill$\square$
+
+\section{Spin and bond predictions outside a ball}\label{sec:prediction}
+
+At small scales we need bounds for the exterior predictions, and at a fixed fraction of $L$ we
+need their joint limits. For a bond we must also identify how its normalization changes with the
+radius. We pass from predictions on cubes to Euclidean balls for the spin and
+use a positive matching coefficient to identify the direction of the bond prediction.
+
+\subsection{Even and odd observables}\label{sec:bondinputs}
+
+Write $B_R(x)=\{u:|u-x|<R\}$, $B_R=B_R(0)$, and
+$F^\circ=F-\Ec F$ for a full-space variable. For functions supported
+inside $B_R(x)$, $\proj_{x,R}$ depends only on the outer vertex
+boundary of the ball. The kernel is the same under $\Pc$ and $\pi_L$
+whenever the ball and its boundary lift to the lattice.
+
+\paragraph{Critical inputs.}
+Our direct references to Huang~\cite{H} use version~2. The citations in
+\cite[ref.~4]{Thermal} and~\cite[ref.~19]{Dynamics} use version~1.
+For changes in numbering see~\cite[p.~3]{Mass}. The revision note for~\cite{H} reports
+a correction to the proof of Theorem~3.3 of version~1, now Theorem~6.1.
+We take the stated critical lattice estimates as hypotheses.
+For the lowest positive spin-even dimension we use $2\ds<\de<3$ from
+Goel~\cite[Proposition~3.1]{Thermal}. Our other input is Goel's bond comparison~\cite[Lemma~3.1,
+pp.~12--14]{Mass}, including the matching of a pair of spin averages with a single bond. We
+explain the specialization to criticality.
+
+The nearest-neighbor ferromagnet on $\Z^3$ is reflection positive. By~\cite[Corollary~1.5 and
+Proposition~B.1]{ADS}, spontaneous magnetization vanishes at $\bc$ and the zero-field Gibbs
+state is unique for $0\le\beta\le\bc$. For fixed $x$ the free two-point function $G_\beta(x)$
+is continuous from below at $\bc$, as in~\cite[(B.2)]{ADS}. Indeed, let
+$G_{\Lambda,\beta}^{\rm free}$ denote the correlation in a finite free box
+and take the suprema over $\Lambda$ along a free exhaustion.
+Monotonicity under enlargement and finite-volume continuity give
+\[
+ \sup_{0\le\beta<\bc}G_\beta(x)
+ =\sup_{0\le\beta<\bc}\sup_{\Lambda}G_{\Lambda,\beta}^{\rm free}(0,x)
+ =\sup_{\Lambda}G_{\Lambda,\bc}^{\rm free}(0,x)=G_{\mathrm c}(x).
+\]
+
+Fix a sufficiently small exponent error $\gamma>0$ and the two smooth profiles below. Choose the
+stability tolerance $\eta$ and clearance constant $C_*$ of~\cite[Lemma~3.1]{Mass} for these
+choices. Recall that $A_R\asymp b_R^{-2}$ by~\eqref{eq:spin}. For any finite upper radius
+$T\ge4$ choose $\bc/2<\beta(T)<\bc$ sufficiently close to $\bc$ that
+\[
+ G_{\mathrm c}(x)-G_{\beta(T)}(x)\le\eta A_{|x|_\infty}
+ \qquad(1\le |x|_\infty\le\lceil 4C_*T\rceil).
+\]
+There are only finitely many constraints. The lemma allows all bond strengths $J$ in
+$[\beta(T),\bc]$. Set $J\equiv\bc$. The constants are independent of $T$. Thus for $1\le r\le R$
+we obtain
+\begin{align}
+ c_\gamma(r/R)^{\de+\gamma}
+  &\le d_R/d_r\le C_\gamma(r/R)^{\de-\gamma},
+       \label{eq:dpower}\\
+ \|\proj_{0,R}F^\circ\|_2
+  &\le C(d_R/d_r)\|F^\circ\|_2
+  \quad(F\text{ even},\ \supp F\subset B_r),\label{eq:evenL2}\\
+ \Cov_{\Pc}(\sigma_e,\sigma_f)&\asymp d_r^2
+     \quad(\dist(e,f)=r).
+ \label{eq:bond}
+\end{align}
+The norms are under $\Pc$. We measure bond distance by the minimum Euclidean distance between
+endpoints and use~\eqref{eq:bond} only for $r\ge1$. Choosing specified endpoints instead changes
+the distance by at most two.
+
+To see that the convention on lattice spheres is immaterial, denote the exterior prediction norm
+in~\cite{Mass} by $\widetilde d_R$. For large $R$, nesting gives $\widetilde d_{2R}\le
+d_R\le\widetilde d_{R/2}$. The two-scale bounds there give $d_R\asymp\widetilde d_R$,
+hence~\eqref{eq:dpower} and the distance comparison in~\eqref{eq:bond}. For $R\ge8r$ apply the
+even projection bound with inner radius $2r$ and outer radius $R/2$, then condition on our
+exterior at $R$. The cost is at most $C\widetilde d_{R/2}/\widetilde d_{2r}\lesssim d_R/d_r$. For
+bounded ratios use contraction. The convention for bounded radii in~\eqref{eq:scales} only changes
+constants.
+
+We also need a comparison of two observables with quite different supports. Choose smooth
+nonnegative functions~$\psi_1,\psi_2$ supported in disjoint closed balls inside~$B_1$, positive on
+the respective interiors, and put
+\begin{equation*}
+ Y_s^{(\ell)}=b_s
+     \frac{\sum_x\psi_\ell(x/s)\sigma_x}{\sum_x\psi_\ell(x/s)}
+             \qquad(\ell=1,2).
+\end{equation*}
+For these fixed profiles there are $s_0,A$ such that for $s\ge s_0$ and $R\ge As$ there exists
+$\kappa=\kappa(s,R)>0$ with
+\begin{equation}\label{eq:matching}
+ \kappa\asymp 1/d_s,\qquad
+ \left\|\proj_{0,R}\left(
+  (Y_s^{(1)}Y_s^{(2)})^\circ-\kappa\sigma_{e_0}^\circ\right)
+ \right\|_2\le C\kappa d_R(s/R)^\omega
+\end{equation}
+for some $\omega>0$. Indeed, for averages with weights summing to one, the positive coefficient
+$q$ of~\cite[Lemma~3.1(3), (3.1)--(3.2)]{Mass} at matching radius $R/2$ satisfies $q\asymp
+A_s/d_s$. Multiplication by $b_s^2$ gives $\kappa=b_s^2 q\asymp 1/d_s$ by~\eqref{eq:spin}.
+Conditioning from $R/2$ to $R$ contracts the error, and $\widetilde d_{R/2}(2s/R)^\omega\lesssim
+d_R(s/R)^\omega$.
+
+Only the projections are compared in~\eqref{eq:matching}. The right side is small relative to the
+norm~$\kappa d_R$ of the projected bond. The sign of~$\kappa$ fixes the direction of the
+normalized prediction and later gives a positive covariance in Section~\ref{sec:positive}.
+
+\paragraph{Scale ratios.}
+
+Fix $\gamma$ so that
+\begin{equation*}
+ 0<\gamma<\min(\ds,y_t),\qquad 2\gamma<\de-\ds,\qquad
+ 2(y_h-\gamma)>3 .
+\end{equation*}
+By \eqref{eq:bpower} and \eqref{eq:dpower},
+\begin{equation}\label{eq:powers}
+ \frac{\tau_r}{\tau_R}\lesssim(r/R)^{y_t-\gamma},\qquad
+ \frac{S_r}{S_R}\lesssim(r/R)^{y_h-\gamma},\qquad
+ \frac{S_r/S_R}{\tau_r/\tau_R}\lesssim(r/R)^{\de-\ds-2\gamma}.
+\end{equation}
+The exponents in all three bounds are positive. In particular~$\tau_R,S_R\to\infty$, as required in Lemma~\ref{lem:limits}.
+
+\begin{lemma}[Bounds by parity]\label{lem:predict}
+Let $F$ be centered under $\Pc$ or $\pi_L$, supported in a cube of
+radius $C_0 r$ about $x$, with $1\le r\le R$. On the torus assume
+$R\le c_0 L$ for a sufficiently small fixed~$c_0>0$. With~$C$ independent of~$r,R,L$ for fixed~$C_0$,
+\begin{equation}\label{eq:predict}
+ \|\proj_{x,R}F\|_\infty\le C\|F\|_\infty
+ \begin{cases}
+    d_R/d_r,& F\text{ even},\\
+    b_r/b_R,& F\text{ odd}.
+ \end{cases}
+\end{equation}
+Parity refers to simultaneous reversal of all spins.
+\end{lemma}
+\begin{proof}
+For bounded~$R/r$ both ratios are bounded below by a positive constant, so use contraction. For~$R/r$ large enough the support fits in~$B_{R/8}(x)$. Translate to~$x=0$
+under $\Pc$. For even $F$, $G=\proj_{0,R/8}F$ is supported on the
+boundary layer at radius $R/8$. By \eqref{eq:odds} at fixed relative
+separation and \eqref{eq:evenL2},
+\begin{equation*}
+ \|\proj_{0,R}F\|_\infty=\|\proj_{0,R}G\|_\infty
+ \lesssim\Ec|G|\le\|G\|_2
+ \lesssim(d_R/d_r)\|F\|_\infty .
+\end{equation*}
+
+In this estimate the first projection keeps the gain from the even~$L^2$ bound. The second uses
+only a bounded density ratio, since the intermediate boundary stays a fixed fraction of~$R$ away
+from the exterior. The constants absorb replacing the original cube by a ball of comparable
+radius.
+
+For odd $F$ use \eqref{eq:odds} between its support and the exterior,
+\begin{equation*}
+ \|\proj_{0,R}F-\Ec F\|_\infty
+ \le(e^{Cb_r/b_R}-1)\Ec|F|
+ \lesssim (b_r/b_R)\|F\|_\infty .
+\end{equation*}
+On the torus, for $\pi_L F=0$, lift $F$ to the lattice and use the
+common conditional kernel. With $G=\proj_{0,R}(F-\Ec F)$ in this lift,
+\begin{equation*}
+ \proj_{0,R}F=G-\pi_L G,\qquad
+ \|G-\pi_L G\|_\infty\le2\|G\|_\infty .\qedhere
+\end{equation*}
+\end{proof}
+\subsection{Convergence of exterior conditional expectations}\label{sec:strong}
+
+Exterior cylinders determine only the exterior projection of a weak limit of the predictions.
+To exclude a component orthogonal to these tests we also prove convergence of norms.
+Huang uses finite noisy observations to approximate a kernel on two
+copies~\cite[proof of Theorem~16.5]{H}, then integrates out the test copy to
+obtain a single prediction on a cube~\cite[proof of Theorem~16.6, after (16.22)]{H}.
+Here we observe just inside the sphere and use continuity under dilations.
+
+For random variables on the lattice and the limiting field, write
+$F_n\to F$ strongly in $L^2$ if for each $\epsilon>0$ a single
+bounded continuous cylinder $C$ on smooth tests satisfies
+\begin{equation*}
+ \limsup_n\|F_n-C(\phi_n)\|_{L^2(\Pc)}
+       +\|F-C(\Phi)\|_2<\epsilon .
+\end{equation*}
+If the tests can be supported in an open set $O$, we say that
+the approximation is local to $O$. In particular, inner products
+of two strongly convergent sequences converge. Let $\Pi_a$ be conditional
+expectation given all smooth compact tests of $\Phi$ in $\{|u|>a\}$.
+
+\begin{lemma}[Convergence of projections]\label{lem:strong}
+Suppose $R_n/n\to a>0$ and $F_n$ is a fixed polynomial or a fixed bounded
+continuous function of finitely many smooth tests of $\phi_n$ compactly
+supported in $B_a$. Let $F$ be the corresponding function of $\Phi$.
+Then
+\begin{equation}\label{eq:strong}
+           \proj_{0,R_n}F_n\longrightarrow \Pi_a F
+                     \quad\text{strongly in }L^2 .
+\end{equation}
+The approximation can be made local to any neighborhood of $\partial B_a$.
+The assertion extends to strong limits approximable on a fixed compact
+subset of $B_a$.
+\end{lemma}
+
+\begin{proof}
+Put $D_n=\proj_{0,R_n}F_n$. For a bounded continuous cylinder $H$
+on smooth compact exterior tests and $H_n=H(\phi_n)$,
+\begin{equation*}
+ \Ec[D_n H_n]=\Ec[F_n H_n]\longrightarrow\E[FH(\Phi)] .
+\end{equation*}
+By density, $\liminf_n\|D_n\|_2\ge\|\Pi_a F\|_2$.
+
+Indeed, divide the pairing by $\|H_n\|_2$ when $\|H(\Phi)\|_2>0$, pass to the limit and take the supremum over $H$.
+
+Fix $\delta>0$ small enough that the tests defining $F_n$ lie inside $B_{a-\delta}$.
+Cover an intermediate sphere by finitely many boxes in the layer between
+radii $a-\delta$ and $a$, leaving a positive gap to both boundary spheres.
+For all sufficiently large $n$, $D_n$ is supported beyond these boxes,
+so we may take $H=D_n$ in~\eqref{eq:screen}.
+Let $Z_n=\mathcal K_n F_n$. The finite sum \eqref{eq:bins}, moment
+convergence and the full-space version of \eqref{eq:L2} give
+\begin{equation*}
+ Z_n\longrightarrow Z=\E[\E(\Pi_{a-\delta}F\mid W_0^\infty)\mid\Phi]
+ \quad\text{strongly in }L^2,\qquad
+ \|Z\|_2\le\|\Pi_{a-\delta}F\|_2 .
+\end{equation*}
+Here $W_0^\infty$ uses the limiting signal and independent noise.
+Its bin probabilities given $\Phi$ are measurable outside $B_{a-\delta}$.
+Box indicators in the layer may be approximated there by smooth tests.
+
+For each bin pass to the limit in the numerator and positive denominator of~\eqref{eq:bins}. In
+the numerator the exterior bin probability pairs equally with $F$ and $\Pi_{a-\delta}F$. Both
+conditional expectations contract the norm.
+
+As $\Ec[F_nD_n]=\|D_n\|_2^2$, we have
+\begin{equation}\label{eq:normlimit}
+ \begin{aligned}
+ \|D_n\|_2&\le\|Z_n\|_2+\epsilon\|F_n\|_2,\\
+ \|D_n-Z_n\|_2^2
+ &\le\|Z_n\|_2^2-\|D_n\|_2^2+2\epsilon\|F_n\|_2^2 .
+ \end{aligned}
+\end{equation}
+
+By~\eqref{eq:screen} the gap between $\|D_n\|_2^2$ and $\Ec[Z_nD_n]$ is at most
+$\epsilon\|F_n\|_2\|D_n\|_2$. Use Cauchy--Schwarz for the first line and expand the square for the
+second, with $\|D_n\|_2\le\|F_n\|_2$.
+
+To let $\delta$ decrease to zero, we use only dilation covariance in the unitary
+conjugation argument of~\cite[proof of Lemma~35.2, (35.2)]{H}. The dilation law induces
+a unitary~$U_\lambda$ on $L^2(\Phi)$ given on field readings by
+$U_\lambda\Phi(g)=\lambda^{\ds}\Phi(\lambda^{-3}g(\cdot/\lambda))$.
+For $\lambda=a/(a-\delta)$,
+\begin{equation*}
+ U_\lambda\Pi_{a-\delta}=\Pi_a U_\lambda,\qquad
+ \bigl|\|\Pi_{a-\delta}F\|_2-\|\Pi_a F\|_2\bigr|
+       \le\|U_\lambda F-F\|_2\longrightarrow0.
+\end{equation*}
+Continuity follows on cylinders by convergence of the tests and of
+their moments, then by density. The first line of \eqref{eq:normlimit}
+now implies $\|D_n\|_2\to\|\Pi_a F\|_2$. Hence for every exterior $H$
+as above,
+\begin{equation*}
+           \|D_n-H_n\|_2^2\longrightarrow\|\Pi_a F-H(\Phi)\|_2^2 .
+\end{equation*}
+This proves~\eqref{eq:strong} by exterior approximation. Now both $D_n$ and $Z_n$ converge
+strongly. In particular the second line of~\eqref{eq:normlimit} gives
+\begin{equation*}
+ \|\Pi_aF-Z\|_2^2=\lim_n\|D_n-Z_n\|_2^2
+ \le\|\Pi_{a-\delta}F\|_2^2-\|\Pi_a F\|_2^2+C_F\epsilon .
+\end{equation*}
+Choose $\delta$ small enough to place the layer in the prescribed neighborhood, then take
+$\epsilon$ small. A single cylinder there approximates $Z_n$ and $Z$ and thus also $D_n$ and
+$\Pi_a F$.
+The extension follows by $L^2$ contraction on both spaces.
+\end{proof}
+
+The same conclusions hold after translation by $x_n$ with $x_n/n\to x$.
+Indeed the translated tests converge in $L^2$ on a fixed bounded set.
+For polynomials use the moment bound by a smooth majorant from
+Section~\ref{sec:torus}. This also permits dilations with converging
+positive scale ratios.
+\subsection{The thermal scale and joint predictions}\label{sec:joint}
+
+The proof of~\cite[Lemma~3.1, pp.~13--14]{Mass} compares the leading even direction
+on successive shells. Here we use the positive matching coefficient to recover the direction
+of a microscopic bond prediction from two macroscopic averages. We first apply the preceding
+lemma at a fixed scale and then let that scale decrease.
+For a related comparison at two radii in a dual norm see~\cite[Lemma~33.8,
+(33.19), and proof of Lemma~41.4]{H}.
+Here we recover the ratio of the two projection norms from the inner product of
+the corresponding unit vectors.
+
+Let $e(x,\ell)=\{x,x+e_\ell\}$, $1\le \ell\le3$, and for $R\ge4$ set
+\begin{equation*}
+ U_{x,\ell,R}=d_R^{-1}\proj_{x,R}\sigma_{e(x,\ell)}^\circ .
+\end{equation*}
+By symmetry and \eqref{eq:predict},
+$\|U_{x,\ell,R}\|_{L^2(\Pc)}=1$ and $\|U_{x,\ell,R}\|_\infty\le C$.
+
+\begin{lemma}[Critical prediction units]\label{lem:units}
+For $x_n/n\to x$ and $R_n/n\to a>0$, the two variables
+\begin{equation*}
+             U_{x_n,\ell,R_n},\qquad b_n\proj_{x_n,R_n}\sigma_{x_n}
+\end{equation*}
+converge strongly in $L^2$ under $\Pc$, with uniformly bounded
+approximating cylinders supported in any fixed neighborhood of
+$\partial B_a(x)$. Moreover, for every $\lambda>0$,
+\begin{equation}\label{eq:dlimit}
+ \frac{d_{\lambda R}}{d_R}\longrightarrow\lambda^{-\de},
+ \qquad \frac{\tau_{\lambda R}}{\tau_R}\longrightarrow\lambda^{y_t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By translation and lattice symmetries, take $x_n=0$, $\ell=1$. Fix
+small $\delta>0$ and set $s=\lfloor\delta R_n\rfloor$. For
+$D_n=\proj_{0,R_n}(Y_s^{(1)}Y_s^{(2)})^\circ$,
+\eqref{eq:matching} and $\kappa>0$ give
+\begin{equation*}
+ \begin{aligned}
+ \|D_n\|_2&\ge(1-C\delta^\omega)\kappa d_{R_n}
+     \gtrsim d_{R_n}/d_s\gtrsim_\delta 1,\\
+ \left\|U_{0,1,R_n}-\frac{D_n}{\|D_n\|_2}\right\|_2
+ &\le \frac{2\|D_n-\kappa d_{R_n}U_{0,1,R_n}\|_2}{\kappa d_{R_n}}
+     \le2C\delta^\omega.
+ \end{aligned}
+\end{equation*}
+Writing $a'=\delta a$, the cell approximation and \eqref{eq:spin} give
+\begin{equation*}
+ Y_s^{(j)}
+ =\frac{S_n}{S_s}
+   \frac{S_n^{-1}\sum_x\psi_j(x/s)\sigma_x}
+        {s^{-3}\sum_x\psi_j(x/s)}
+ \longrightarrow (a')^{-y_h}
+       \frac{\Phi(\psi_j(\cdot/a'))}{\int\psi_j}
+\end{equation*}
+in the sense of Section~\ref{sec:strong}, with convergence of all moments.
+Lemma~\ref{lem:strong} applies to the centered product. At fixed $\delta$ the limiting
+normalized projection depends on the radii only through $a$. The limiting unit vectors
+for $\delta$ and $\delta'$ are at distance at most $2C(\delta^\omega+(\delta')^\omega)$.
+Their $L^2$ limit as $\delta\downarrow0$ thus depends only on $a$ as well, and the second
+inequality above gives the bond assertion.
+
+For locality choose $\delta$ small first. At this fixed $\delta$ the denominator stays away from
+zero, so one cylinder near the sphere approximates the normalized projection both on the lattice
+and in the limit. The preceding bounds transfer this approximation to the bond.
+
+For the spin, let $s_n=\lfloor R_n/4\rfloor$ and write
+\begin{equation*}
+ H_n=b_n\Ec[\sigma_0\mid(\sigma_x)_{|x|_\infty\ge s_n}].
+\end{equation*}
+In Huang's notation $H_n=b_n V_{s_n}$ and $s_n/n\to a/4$.
+By~\cite[Theorem~16.6, (16.18)--(16.19) and the convention following (16.19)]{H},
+$H_n$ converges strongly in $L^2$ in the single-copy sense to a variable $H_\infty$
+measurable in the germ of the limiting cube boundary. For fixed smooth compactly supported
+tests the atomic and cell readings differ by $o(1)$ in $L^2$ by Section~\ref{sec:fieldbounds}.
+Tightness and bounded continuity give the same conclusion for bounded continuous cylinders,
+so the convergence is strong in our convention.
+
+Since $\sqrt3\,a/4<a$, choose an open neighborhood of the cube boundary with closure in
+$B_a$. Approximate $H_\infty$ there by a bounded continuous cylinder $C$ on smooth tests.
+Convergence of inner products gives
+$\|H_n-C(\phi_n)\|_2\to\|H_\infty-C(\Phi)\|_2$. Now
+\begin{equation}\label{eq:spinball}
+ b_n\proj_{0,R_n}\sigma_0=\proj_{0,R_n} H_n
+\end{equation}
+by nesting of the exterior $\sigma$-fields. Applying Lemma~\ref{lem:strong}
+to \eqref{eq:spinball} gives the spin assertion on the sphere. Both sequences
+are uniformly bounded by \eqref{eq:predict} at fixed $a$, so their
+approximating cylinders can be clipped at the same bounds.
+
+Finally, for $R'\ge R\ge4$ the tower property gives
+\begin{equation*}
+ \Ec[U_{0,1,R}U_{0,1,R'}]
+ =\frac{\|\proj_{0,R'}\sigma_{e_0}^\circ\|_2^2}{d_R d_{R'}}
+ =\frac{d_{R'}}{d_R}.
+\end{equation*}
+Take $n=\lfloor R\rfloor$ and $R'/R\to\lambda\ge1$. Strong convergence
+gives a unique limit $g(\lambda)$, positive by \eqref{eq:dpower}.
+Extend by reciprocals to~$\lambda<1$. Splitting~$d_{\lambda\mu R}/d_R$ at radius~$\mu R$ proves multiplicativity. The limit is
+nonincreasing, hence $g(\lambda)=\lambda^{-\alpha}$.
+Letting $\lambda\to\infty$ in \eqref{eq:dpower} yields
+$|\alpha-\de|\le\gamma$ for every sufficiently small $\gamma>0$,
+proving \eqref{eq:dlimit}.
+\end{proof}
+
+\paragraph{From local lifts to joint laws.}
+The torus and the lattice use the same local prediction kernel. We must still adjust the centering of a bond.
+
+Fix $0<\delta<c_0$ and let $R=\delta L$. The two torus predictions
+needed below are
+\begin{equation}\label{eq:joint}
+ \frac{\proj_{x,R}(\sigma_{e(x,\ell)}-\pi_L\sigma_{e(x,\ell)})}{d_L}
+ =\frac{d_R}{d_L}(U_{x,\ell,R}-\pi_L U_{x,\ell,R}),
+ \qquad b_L\proj_{x,R}\sigma_x .
+\end{equation}
+Here $U$ is read in a local lift. By \eqref{eq:dlimit} and
+Lemma~\ref{lem:units}, these variables have unique joint limits
+in law and in every moment for any finite list of centers with
+$x/L$ converging on the torus. First take $F_L$ to be $U_{x,\ell,R}$ or the spin prediction
+in~\eqref{eq:joint}, before subtracting any periodic mean. Choose lifts near the limiting center
+and a cylinder $C$ from Lemma~\ref{lem:units} so close to the sphere that both supports fit inside
+one lifted box with clearance of order $L$. The same cylinder on both spaces satisfies
+\begin{equation*}
+ \pi_L|F_L-C(\phi_L^{\per})|^2
+       \lesssim \Ec|F_L-C(\phi_L)|^2 .
+\end{equation*}
+Use~\eqref{eq:dom} separately for each variable and Lemma~\ref{lem:periodic} jointly for the
+cylinders. The variables and clipped approximants are bounded by $C_\delta$ by
+Lemma~\ref{lem:predict}. The error for a product of $p$ factors is at most $C_\delta^{p-1}$ times
+the sum of the $L^1$ errors. In particular the periodic means converge. Subtract them now and use
+$d_R/d_L\to\delta^{-\de}$. No common lift of all the spheres is needed.
+
+\section{A local expansion at criticality}\label{sec:expansion}
+
+We work under $\pi_L$ throughout the expansion. A temperature change
+contributes the same pure energy terms to the logarithms of the two
+partition functions in \eqref{eq:start}. We keep their difference
+at each scale. In the linear part of the expansion we project each initial spin or
+bond term onto the exteriors of nested balls about a fixed lattice site $x_a$,
+as in~\eqref{eq:joint} and~\eqref{eq:averages}.
+
+When all other factors lie outside a ball around a small term, we can replace that term by
+its exterior prediction without changing the integral over torus spins.
+For the resulting products we use the finite connected expansion of Huang~\cite[Lemma~38.2]{H}.
+
+\subsection{Blocks and potentials}
+
+Fix a large integer $B$ and set
+\begin{equation*}
+ N=\lfloor\log_B L\rfloor,\qquad r_j=L B^{j-N},\qquad
+ n_j=(L/r_j)^3,\qquad 0\le j\le N .
+\end{equation*}
+Partition the continuous torus of side $L$ into half-open cubes of
+side $r_j$. A block at level $j+1$ contains $B^3$ level-$j$ blocks,
+and $1\le r_0<B$. Block distances are periodic $\ell^\infty$ distances
+of their indices. Connectedness refers to adjacency at distance one.
+We perform a step only when~$r_{j+1}\le c_0 L$. We take~$c_0$ small enough for the local lifts in Lemma~\ref{lem:predict}.
+
+An index $a=(X_a,x_a)$ consists of a nonempty connected block set
+$X_a$ and a lattice site $x_a$ in its union. A level-$j$ potential
+$F=(F_a)$ consists of complex functions with $\pi_L F_a=0$ supported
+in the $2r_j$-neighborhood of that union in the maximum norm. Combine
+terms of the same index by addition. Put
+\begin{equation}\label{eq:norms}
+ \begin{aligned}
+ {}[F]&=\sum_a F_a,\qquad
+ \|F\|_j=\max_Q\sum_{a:\,Q\in X_a} e^{|X_a|}\|F_a\|_\infty,\\
+ |F|_{\Sigma,j}&=\sum_a e^{|X_a|}\|F_a\|_\infty,\qquad
+ \|F\|_j\le |F|_{\Sigma,j}\le n_j\|F\|_j .
+ \end{aligned}
+\end{equation}
+The maximum runs over level-$j$ blocks. Write
+$F_a^\pm(\sigma)=\tfrac12\{F_a(\sigma)\pm F_a(-\sigma)\}$.
+For a block set $X$ write $\widehat X$ for the set of its parents.
+
+The maximum over blocks controls a perturbation throughout the torus. The total norm measures the
+cost of changing a potential in a single region.
+
+The derivative bound in the total norm will control a local change of temperature in Section~\ref{sec:slope}.
+
+\begin{lemma}[One step]\label{lem:step}
+There are a fixed integer $K_0$ and, for $B$ sufficiently large,
+a number $\epsilon_0>0$ such that for $\|F\|_j<\epsilon_0$,
+\begin{equation}\label{eq:step}
+ \pi_L e^{[F]}=e^{C_j(F)}\pi_L e^{[\RG_j(F)]},\qquad
+             \RG_j(F)=T_jF+\N_j(F).
+\end{equation}
+The maps $C_j,\RG_j$ are analytic and real on real inputs.
+Spin flip leaves $C_j$ invariant and commutes with $\RG_j$.
+The linear map $T_j$ keeps $x_a$ and sends each $F_a$ to
+\begin{equation}\label{eq:linear}
+ \begin{cases}
+ \proj_{x_a,r_{j+1}}F_a
+    \text{ on the single parent block containing }x_a,& |X_a|\le K_0,\\
+ F_a\text{ on }\widehat X_a,&|X_a|>K_0.
+ \end{cases}
+\end{equation}
+For every direction $G$,
+\begin{align}
+ \|\N_j(F)\|_{j+1}+n_j^{-1}|C_j(F)|
+ &\le C_B\|F\|_j^2, \label{eq:quadratic}\\
+ |\mathrm D\N_j(F)[G]|_{\Sigma,j+1}+|\mathrm D C_j(F)[G]|
+ &\le C_B\|F\|_j\,|G|_{\Sigma,j}.
+ \label{eq:marked}
+\end{align}
+The constants are independent of $j,L$.
+\end{lemma}
+
+\subsection{Connected terms}
+
+For a variation at one index $a$, fix $Q\in X_a$ to control the sum over all outputs.
+
+\begin{proof}[Proof of Lemma~\ref{lem:step}]
+We use the covering argument of~\cite[(39.25)]{H}. For a connected block set $X$,
+\begin{equation}\label{eq:cover}
+ |\widehat X|\le C_0(1+|X|/B).
+\end{equation}
+Traverse a spanning tree twice, using at most $2|X|$ steps. Lift each segment of at most $B$
+consecutive steps to the fine lattice, continuing across periodic seams. Each coordinate has
+range at most $B$, hence range at most one after division by $B$ and rounding down. Each
+segment thus meets at most eight parent blocks. Projection back to the torus can only reduce this count.
+Choose~$K_0\ge4C_0$ and then~$B$ large enough that
+\begin{equation*}
+ |X|>K_0\ \Longrightarrow\ |\widehat X|\le |X|/2,\qquad
+ |X_a|\le K_0\ \Longrightarrow\ \supp F_a\subset B_{r_{j+1}}(x_a).
+\end{equation*}
+
+Indeed, a small index lies within $O((K_0+1)r_j)$ of its center. Both choices can be made large
+enough for the contraction in Lemma~\ref{lem:local}.
+
+Let $a\sim b$ mean $\dist(X_a,X_b)\le10B$, including $a=b$.
+A polymer $P$ is a nonempty connected set of distinct indices for
+this relation. Write $P\sim P'$ if some $a\in P,b\in P'$ satisfy
+$a\sim b$. For $A_a=e^{F_a}-1$ put
+\begin{equation*}
+ w(P)=
+ \begin{cases}
+ \proj_{x_a,r_{j+1}} A_a,& P=\{a\},\ |X_a|\le K_0,\\
+ \prod_{a\in P} A_a,&\text{otherwise},
+ \end{cases}\qquad
+ \mathcal Z=\sum_{\mathcal A\ \mathrm{compatible}}\prod_{P\in\mathcal A}w(P).
+\end{equation*}
+Compatibility means pairwise absence of $\sim$, and the empty collection
+contributes one. In each product, the ball of an isolated small index
+is disjoint from the supports of all the other factors, including the
+boundary layers of their projections. The identity
+$\pi_L(A_a H)=\pi_L((\proj_{x_a,r_{j+1}}A_a)H)$ for exterior $H$
+can thus be applied successively. Decomposing sets of indices into
+their connected components gives the exact identity
+\begin{equation}\label{eq:polymer}
+ \pi_L e^{[F]}=\sum_{I}\pi_L\prod_{a\in I} A_a=\pi_L\mathcal Z.
+\end{equation}
+
+The replacement preserves the expectation. Small singletons of $\mathcal Z$ supply the linear
+projection in~\eqref{eq:linear}.
+
+Let $D_a$ consist of the fine blocks within distance $5B$ of $X_a$ and put $q_B=(10B+1)^3$.
+Then $D_a$ is connected and $|D_a|\le q_B|X_a|$. It contains the support of each factor
+indexed by $a$, since a projected factor depends only on the outer vertex boundary of its ball
+by the spatial Markov property. Taking the midpoint of a shortest block path, also across a
+periodic seam, gives
+\[
+ a\sim b\quad\Longleftrightarrow\quad D_a\cap D_b\ne\varnothing .
+\]
+For a set $I$ of distinct indices let $W(I)$ be the product of $w(P)$ over its connected
+components, with $W(\varnothing)=1$. At fixed spins form
+\[
+ Z(t)=\sum_I W(I)\prod_{a\in I}t_a,\qquad Z(\mathbf 1)=\mathcal Z .
+\]
+Thus $W$ factors over the components of the intersection graph. For small inputs, contraction
+gives $\|W(I)\|_\infty\le\prod_{a\in I}2\|F_a\|_\infty$.
+
+Write $\log Z(t)=\sum_{\nu\ne0}L_\nu t^\nu$ formally at zero and put $k=\sum_a\nu_a$.
+Each $L_\nu$ is analytic in $F$ and vanishes to order at least $k$, one factor per occurrence.
+Setting unused variables to zero shows that $L_\nu$ depends only on $F_a$ with $\nu_a>0$.
+For disconnected labels $Z$ then factors and $L_\nu=0$. We sum only over connected families.
+
+Join the $\widehat X_a$ with $\nu_a>0$ along a spanning tree by parent paths of length at most
+twelve. Indeed, a lifted path of at most $10B$ fine steps moves by at most eleven parent blocks
+in the maximum norm. Keep one original center. For $k=1$ and a small index use only the parent
+block of its center. Fix all choices by an ordering of indices and blocks, independently of spins
+and inputs. By~\eqref{eq:cover} the resulting connected set $Y_\nu$ satisfies
+\begin{equation}\label{eq:parents}
+ |Y_\nu|\le C_1 k+(C_0/B)\sum_a\nu_a|X_a|,\qquad
+ \max_{Q'\in Y_\nu}\min_{\nu_a>0}\dist(Q',\widehat X_a)\le12 .
+\end{equation}
+The support of $L_\nu$ lies within $2r_{j+1}$ of $Y_\nu$. Unprojected factors lie within
+$2r_j$ of their original sets, and projected factors within $r_{j+1}+1$ of their centers.
+
+\step{The coefficient bound}
+We adapt the rescaling in~\cite[(39.27)]{H} and the fixed-root differentiation in the proof
+of~\cite[Lemma~39.4]{H} to bound the total output norm. Apply~\cite[Lemma~38.2]{H} to
+$Z((2v_at_a)_a)$ with $v_a=3\exp(C_1+C_0|X_a|/B)$. As in~\cite[Sec.~38.2.1]{H}, the
+weights are functions of data on their supports. Here the data are the spins in the fine
+blocks, with supports $D_a$ on the periodic block graph. For fixed $F$, absorbing $2v_a$
+into the weights gives common majorants $4v_a\|F_a\|_\infty$ for all spin configurations.
+Take $C_0/B\le1/4$ and $0<b<1$ with
+$6bq_B\le1/4$. For each fine block $Q$,
+\[
+ \sum_{a:\,Q\in D_a}4v_a\|F_a\|_\infty e^{6b|D_a|}
+ \le C_B\|F\|_j\le b .
+\]
+Indeed, $C_0|X_a|/B+6b|D_a|\le |X_a|/2$, and $X_a$ meets one of at most $q_B$ blocks
+within $5B$ of $Q$. This verifies condition~(C) of~\cite[Section~38.2.1]{H} on a ball
+$\|F\|_j<R_B$ independent of $j,L$.
+The scaled logarithm has coefficients $2^k(\prod_a v_a^{\nu_a})L_\nu$.
+In~\cite[(38.7)]{H} the supremum over the data is taken for each coefficient before
+summation. Since $\prod_a v_a^{\nu_a}\ge3e^{|Y_\nu|}$ by~\eqref{eq:parents}, dropping
+the exponential weight in that sum gives
+\begin{equation}\label{eq:coeff}
+ \sup_Q\sum_{\nu:\,Q\in\bigcup_{\nu_a>0}D_a}
+       2^k\,3e^{|Y_\nu|}\|L_\nu\|_\infty\le b .
+\end{equation}
+This bound on the sum is uniform in $F$ on the ball. The factor $2^k$ gives locally
+uniform convergence even for complex inputs.
+At $t=\mathbf 1$ exponentiating the original log series gives $\mathcal Z$.
+Assign $\pi_L L_\nu$ to $C_j$ and $L_\nu-\pi_L L_\nu$ to $\RG_j$ on the chosen index.
+The factor three covers both assignments. Equation~\eqref{eq:polymer} now gives~\eqref{eq:step}.
+
+If $Q'\in Y_\nu$, some $X_a$ with $\nu_a>0$ meets one of at most $CB^3$ fine blocks whose
+parents lie within twelve of $Q'$. Sum~\eqref{eq:coeff} over these blocks for the local norm
+and over all fine blocks for the scalar. This gives
+\[
+ \|\RG_j(F)\|_{j+1}+n_j^{-1}|C_j(F)|\le C_B .
+\]
+Only singletons contribute at first order in $F$. Their linear parts have zero $\pi_L$-mean
+and give~\eqref{eq:linear}. Cauchy's estimate along $\zeta F$ gives~\eqref{eq:quadratic}
+on a smaller ball.
+
+\step{One marked index}
+Suppose $G$ is supported on one index $a$ and $g_a=e^{|X_a|}\|G_a\|_\infty>0$.
+For $\|F\|_j<R_B/2$ use Cauchy's formula along $F+tG$ on $|t|=R_B/(4g_a)$.
+Only coefficients with $\nu_a>0$ contribute. Fix one $Q\in X_a$ for all of them.
+At every point of the circle their sum of weighted norms is bounded by~\eqref{eq:coeff}
+at this $Q$. Integrating that sum in Cauchy's formula gives
+\[
+ |\mathrm D\RG_j(F)[G]|_{\Sigma,j+1}+|\mathrm D C_j(F)[G]|\le C_B g_a .
+\]
+Summing over the input indices gives $C_B|G|_{\Sigma,j}$ for a general direction.
+Subtract the derivatives at zero and apply Cauchy's estimate along $\zeta F$ to obtain
+\eqref{eq:marked} on a smaller ball. The projections commute with spin flip and the
+coefficients are real on real inputs. This proves the remaining assertions.
+\end{proof}
+
+\section{Iteration and cancellation}\label{sec:iteration}
+
+At each level the linear map adds contributions from many smaller blocks, while conditioning
+reduces the size of each contribution. The two parities have different rates of decay. We keep
+them separate until we have estimated the change in the scalar terms caused by the magnetic
+perturbation.
+
+\subsection{The linear evolution}
+
+For $i\le j$ put
+\begin{equation*}
+ \alpha_{ij}=\frac{\tau_{r_i}}{\tau_{r_j}},\qquad
+ \rho_{ij}=\frac{S_{r_i}}{S_{r_j}},\qquad
+ T_{i:j}=T_{j-1}\cdots T_i,\qquad T_{i:i}=I .
+\end{equation*}
+Both ratios multiply across intermediate levels. By \eqref{eq:powers},
+\begin{equation}\label{eq:ratios}
+ \alpha_{ij}\lesssim B^{-(y_t-\gamma)(j-i)},\quad
+ \rho_{ij}\lesssim B^{-(y_h-\gamma)(j-i)},\quad
+ \rho_{ij}\lesssim\alpha_{ij}.
+\end{equation}
+Adjacent ratios are bounded below by a positive constant.
+All subsequent constants may depend on the fixed $B$ and $\gamma$.
+
+The linear bounds are
+\begin{align}
+ \|T_{i:j}F^+\|_j&\lesssim\alpha_{ij}^{-1}\|F^+\|_i,&
+ \|T_{i:j}F^-\|_j&\lesssim\rho_{ij}^{-1}\|F^-\|_i,
+ \label{eq:lin}\\
+ |T_{i:j}F^+|_{\Sigma,j}
+ &\lesssim\frac{d_{r_j}}{d_{r_i}}|F^+|_{\Sigma,i},&
+ |T_{i:j}F^-|_{\Sigma,j}
+ &\lesssim\frac{b_{r_i}}{b_{r_j}}|F^-|_{\Sigma,i}.
+ \label{eq:linsum}
+\end{align}
+
+We prove the total norm bound first, before counting the descendants of a given block.
+
+For a small index the center is preserved, and
+\begin{equation*}
+ \proj_{x,r_j}\proj_{x,r_{j-1}}\cdots\proj_{x,r_{i+1}}
+       =\proj_{x,r_j}
+\end{equation*}
+by nesting. Thus Lemma~\ref{lem:predict} incurs only one constant, independently of the number of
+projection steps. If terms have been combined at an intermediate level, linearity allows us to
+follow each original contribution separately.
+For an initial set of $p>K_0$ blocks, let $\ell$ be the first level
+at which the index is small, or $j$ if none occurs earlier.
+By \eqref{eq:cover} each step up to $\ell$ at least halves the size.
+For $j>i$ the output size is at most $p/2$, and
+\begin{equation*}
+ \ell-i\le1+\log_2 p,\qquad
+ e^{-p/2}\left(\frac{d_{r_i}}{d_{r_\ell}}+\frac{b_{r_\ell}}{b_{r_i}}\right)
+ \le C e^{-p/2}(1+p)^{C_B}\le C'
+\end{equation*}
+by \eqref{eq:bpower} and \eqref{eq:dpower}. This absorbs the delayed
+projection in the exponential weights. Summation gives \eqref{eq:linsum}.
+Every output block contains a descendant from the input set.
+Counting at most $(r_j/r_i)^3$ descendants gives \eqref{eq:lin}, since
+\begin{equation}\label{eq:volume}
+ (r_j/r_i)^3\frac{d_{r_j}}{d_{r_i}}=\alpha_{ij}^{-1},\qquad
+ (r_j/r_i)^3\frac{b_{r_i}}{b_{r_j}}=\rho_{ij}^{-1}.
+\end{equation}
+
+\subsection{Nonlinear evolution}
+
+The parameters $a,h$ below bound the even and odd inputs. The potentials can be complex. We
+compare the full iteration with the one starting from the even input alone.
+
+\begin{lemma}[Iteration up to a prescribed scale]\label{lem:iteration}
+Let $i\le k$, $r_k\le c_0L$, and $F_i=P+Q$ with $P$ even and $Q$ odd.
+Assume
+\begin{equation*}
+ \|P\|_i\le a\alpha_{ik},\qquad \|Q\|_i\le h\rho_{ik},
+ \qquad 0\le a,h\le\epsilon_1 ,
+\end{equation*}
+for sufficiently small $\epsilon_1$. Let $F_{j+1}=\RG_j(F_j)$ and
+let $F_j^0$ start from $P$ alone. Then, for $i\le j\le k$,
+\begin{align}
+ \|F_j\|_j&\lesssim(a+h)\alpha_{jk},&
+ \|F_j^-\|_j&\lesssim h\rho_{jk},\label{eq:iteration}\\
+ \|F_j-T_{i:j}F_i\|_j&\lesssim(a+h)^2\alpha_{jk}^2,&
+ \|(F_j-T_{i:j}F_i)^-\|_j&\lesssim h(a+h)\rho_{jk}\alpha_{jk}.
+ \label{eq:remainder}
+\end{align}
+The even terms generated by $Q$ satisfy
+\begin{equation}\label{eq:even}
+ \|F_j^+-F_j^0\|_j+n_j^{-1}|C_j(F_j)-C_j(F_j^0)|
+       \lesssim h^2\rho_{jk}^2 ,
+\end{equation}
+with the scalar term included only for $j<k$.
+\end{lemma}
+
+The estimate~\eqref{eq:remainder} controls the error in retaining only the linear evolution. The
+stronger bound~\eqref{eq:even} measures the part of the even error that disappears when the odd
+input is removed. This difference will be summed over the full volume.
+
+\begin{proof}
+Analyticity and \eqref{eq:quadratic} imply
+$\|\mathrm D\N_j(F)[G]\|_{j+1}\lesssim\|F\|_j\|G\|_j$ on a smaller
+ball. Since $\N_j(F^+)$ is even,
+\begin{equation*}
+ \|\N_j(F)^-\|_{j+1}
+ \le\int_0^1\|\mathrm D\N_j(F^++tF^-)[F^-]\|_{j+1}\dd t
+ \lesssim\|F\|_j\|F^-\|_j.
+\end{equation*}
+Successive substitution gives
+\begin{equation}\label{eq:duhamel}
+ F_j=T_{i:j}F_i+\sum_{\ell=i}^{j-1}T_{\ell+1:j}\N_\ell(F_\ell).
+\end{equation}
+
+Every factor in the even error can be bounded by the full norm. For the odd error, the derivative
+bound above retains one factor of the smaller odd norm. These choices give different geometric
+sums.
+
+Assume \eqref{eq:iteration} at earlier levels with constant $D$.
+After applying \eqref{eq:lin}, the even and odd remainders are bounded
+respectively by $CD^2(a+h)^2$ and $CD^2h(a+h)$ times
+\begin{equation}\label{eq:convolutions}
+ \begin{aligned}
+ \sum_{\ell=i}^{j-1}\alpha_{\ell+1,j}^{-1}\alpha_{\ell k}^2
+ &\lesssim\alpha_{jk}\sum_{\ell<j}\alpha_{\ell k}
+       \lesssim\alpha_{jk}^2,\\
+ \sum_{\ell=i}^{j-1}\rho_{\ell+1,j}^{-1}\rho_{\ell k}\alpha_{\ell k}
+ &\lesssim\rho_{jk}\sum_{\ell<j}\alpha_{\ell k}
+       \lesssim\rho_{jk}\alpha_{jk}.
+ \end{aligned}
+\end{equation}
+For instance,~$\alpha_{\ell+1,j}^{-1}\alpha_{\ell k}=\alpha_{\ell,\ell+1}\alpha_{jk}$,
+and~$\sum_{\ell<j}\alpha_{\ell k}\lesssim\alpha_{jk}$ by~\eqref{eq:ratios}. For the other sum
+use~$\rho_{\ell+1,j}^{-1}\rho_{\ell k}=\rho_{\ell,\ell+1}\rho_{jk}$ and the same bound on the sum
+of~$\alpha_{\ell k}$.
+Take $D$ twice the linear bound. Choose a preliminary input radius $\epsilon_*>0$ so small that
+all iterates lie strictly inside the ball for the one-step estimates and the remainders use at
+most the other half of the bound. This proves~\eqref{eq:iteration} and~\eqref{eq:remainder}.
+
+For~\eqref{eq:even} take $P+\zeta Q$ with terminal level $j$. By multiplicativity the new input
+parameters are $a\alpha_{jk}$ and $|\zeta|h\rho_{jk}$. Fix $0<c<\epsilon_*/2$.
+By~\eqref{eq:ratios} we can take $\epsilon_1$ so small that $a\alpha_{jk},h\rho_{jk}\le c/2$ for
+every $j\le k$. For $h>0$ set $R=c/(h\rho_{jk})\ge2$. On $|\zeta|\le R$ the preliminary bounds
+apply with room to spare. Thus $F_j^+(\zeta)$ and, only for $j<k$, $C_j(F_j(\zeta))/n_j$ are
+bounded analytic maps in their respective norms. Spin reversal makes both even in $\zeta$. For
+either map $g$, Cauchy's estimate gives
+\begin{equation*}
+       \|g(1)-g(0)\|\lesssim\sum_{m\ge1}R^{-2m}\lesssim h^2\rho_{jk}^2 .
+\end{equation*}
+For $h=0$ the difference is zero.
+\end{proof}
+
+Since~$2(y_h-\gamma)>3$, \eqref{eq:even} is summable with the block
+counts. More precisely,
+\begin{equation}\label{eq:summable}
+ \sum_{\ell=i}^j n_\ell\rho_{\ell k}^2
+ =n_j\rho_{jk}^2\sum_{\ell=i}^j B^{3(j-\ell)}\rho_{\ell j}^2
+ \lesssim n_j\rho_{jk}^2
+ \lesssim n_k B^{-(2y_h-3-2\gamma)(k-j)} .
+\end{equation}
+\subsection{The logarithm of a ratio}
+
+The cancellation of terms without a mark in a difference of logarithms appears after
+\cite[(39.27)]{H} and in the fixed-mesh argument of~\cite[Lemma~4.9]{Mass}.
+In Section~\ref{sec:expansion} we differentiated with respect to one component.
+Here the odd input $Q$ may extend over many blocks. Both logarithms share the
+even input $P$. Adding $tQ$ in the first gives a difference that vanishes at
+$t=0$ and is even in $t$ by spin reversal. We control this difference uniformly
+in both parameters up to level $k$.
+For convergence we will fix the terminal fraction $r_k/L$.
+
+For real potentials define
+\begin{equation*}
+ \Psi_i(F)=\log\pi_L e^{[F]},\qquad
+ \D_i(P,Q)=\Psi_i(P+Q)-\Psi_i(P)
+ \quad(P\text{ even},\ Q\text{ odd}).
+\end{equation*}
+We use two bounds. The first follows by comparison of integrands,
+\begin{equation}\label{eq:rough}
+ |\Psi_i(F)-\Psi_i(G)|\le\|[F-G]\|_\infty\le n_i\|F-G\|_i .
+\end{equation}
+The second applies to real inputs on a fixed smaller ball in Lemma~\ref{lem:iteration}. For two pairs in this ball,
+\begin{align}
+ |\D_i(P,Q)|&\lesssim n_k,\label{eq:D0}\\
+ |\D_i(P_1,Q_1)-\D_i(P_2,Q_2)|
+ &\lesssim n_k\left(\frac{\|P_1-P_2\|_i}{\alpha_{ik}}
+                +\frac{\|Q_1-Q_2\|_i}{\rho_{ik}}\right).\label{eq:D1}
+\end{align}
+Indeed \eqref{eq:step} yields
+\begin{equation}\label{eq:Dform}
+ \D_i(P,Q)=\sum_{j=i}^{k-1}\{C_j(F_j)-C_j(F_j^0)\}
+                  +\Psi_k(F_k)-\Psi_k(F_k^0).
+\end{equation}
+On the complex input ball, \eqref{eq:even} and \eqref{eq:summable}
+bound the scalar sum by $C n_k h^2$, while
+$\|F_k\|_k+\|F_k^0\|_k\lesssim1$. For real inputs
+\eqref{eq:rough} at level $k$ gives \eqref{eq:D0}.
+
+Only the scalar sum and the terminal potentials are used on the complex ball. We compare the
+terminal logarithms at real inputs.
+
+Take real directions $P',Q'$ of the corresponding parities with
+$\|P'\|_i\le\alpha_{ik}$ and $\|Q'\|_i\le\rho_{ik}$. On a fixed small
+complex disk along these directions the same bounds hold. Cauchy's
+estimate bounds the directional derivative of the scalar sum by
+$C n_k$ and those of the terminal potentials by $C$ in $\|\cdot\|_k$.
+Integrating along the real segment and applying \eqref{eq:rough}
+to each terminal logarithm gives \eqref{eq:D1}.
+
+Use a segment of length equal to the sum of the normalized differences in~\eqref{eq:D1}. Unless
+the inputs coincide, the direction then meets both constraints.
+
+\section{The limiting log moment generating function}\label{sec:limit}
+
+The iteration gives uniform control up to any sufficiently small fixed fraction of the system
+size. At a second, smaller fraction we replace the potentials by their linear evolutions. We will
+show that the price of the replacement tends to zero as the two scales separate. The remaining
+averages can then be evaluated using Section~\ref{sec:joint}.
+
+\subsection{Bounds on compact sets}
+
+For the centered bond sum $\mathcal E_L=\sum_{e\in E_L}(\sigma_e-\pi_L\sigma_e)$,
+start the iteration of Section~\ref{sec:iteration} with
+\begin{equation*}
+ [P_0]=z\mathcal E_L/\tau_L,\qquad [Q_0]=hM_L/S_L .
+\end{equation*}
+At each $x$ assign the spin and its three forward bonds to the
+single block containing $x$, with center $x$. Then
+\begin{equation}\label{eq:start}
+ \Lambda_L(z,h)=\log\frac{\pi_L\exp(z\mathcal E_L/\tau_L+hM_L/S_L)}
+                              {\pi_L\exp(z\mathcal E_L/\tau_L)}
+               =\D_0(P_0,Q_0).
+\end{equation}
+
+Each unoriented bond occurs exactly once. The centering of the bonds changes both numerator and
+denominator by the same deterministic factor, and ensures that the two initial potentials belong
+to the space defined in Section~\ref{sec:expansion}.
+
+Since~$1\le r_0<B$, each initial block contains~$O_B(1)$ sites, and the
+scales~$S_{r_0},\tau_{r_0}$ are bounded above and below by positive constants depending on~$B$.
+Hence for each terminal level~$k$,
+\begin{equation}\label{eq:cost}
+ \frac{\|P_0\|_0}{\alpha_{0k}}\lesssim |z|\frac{\tau_{r_k}}{\tau_L},
+ \qquad
+ \frac{\|Q_0\|_0}{\rho_{0k}}\lesssim |h|\frac{S_{r_k}}{S_L}.
+\end{equation}
+Thus we may take the two small parameters in Lemma~\ref{lem:iteration} to be
+$C_B|z|\tau_{r_k}/\tau_L$ and $C_B|h|S_{r_k}/S_L$. The magnetic tilt $h$
+in~\eqref{eq:Lambda} itself can be large.
+
+Choose $0<d_*<\epsilon_1$ so that the complex input ball used to prove
+\eqref{eq:D0}--\eqref{eq:D1} and its smaller real ball contain the corresponding pairs with
+$\|P\|_i/\alpha_{ik}+\|Q\|_i/\rho_{ik}\le d_*$. Let $A_*\ge1$ dominate the constants
+in~\eqref{eq:lin} and~\eqref{eq:iteration}. Fix $K\ge1$. By~\eqref{eq:powers} choose
+$m_*=m_*(K)$ so large that $B^{-m_*}<c_0$ and, for $k=N-m_*$ and $N\ge m_*+1$,
+\[
+ C_B\left(|z|\frac{\tau_{r_k}}{\tau_L}+|h|\frac{S_{r_k}}{S_L}\right)
+ \le d_*/(4A_*)\qquad (|z|,|h|\le2K).
+\]
+Here $r_k=B^{-m_*}L$ and $n_k=B^{3m_*}$. By multiplicativity of $\alpha$ and $\rho$,
+\eqref{eq:lin} and~\eqref{eq:iteration} bound each normalized component of both
+$(T_{0:i}P_0,T_{0:i}Q_0)$ and $(F_i^+,F_i^-)$ by $d_*/4$ at every $0\le i\le k$,
+including the case $h=0$. Thus each pair has normalized sum at most $d_*/2$ on the
+complex bidisk. On the real square $[-K,K]^2$, \eqref{eq:D0} gives $|\Lambda_L(z,h)|\le C_K$.
+
+There is also a holomorphic branch bounded uniformly in $L$ on a
+complex neighborhood of this square. Indeed the scalar sum
+in \eqref{eq:Dform} is bounded by $C n_k$ on the bidisk. For either
+$G_k=F_k,F_k^0$ put $A=\pi_L e^{[G_k]}$. By \eqref{eq:iteration},
+\begin{equation*}
+ \sup_{|z|,|h|\le2K}|A(z,h)|\le e^{C n_k},\qquad
+ \inf_{(z,h)\in[-K,K]^2} A(z,h)\ge e^{-C n_k}.
+\end{equation*}
+Since $n_k$ is fixed, Cauchy's estimate gives $\Re A\ge e^{-Cn_k}/2$
+in a common neighborhood of the real square. In \eqref{eq:Dform}
+we may take both logarithms in the right half-plane.
+
+The resulting branch agrees with the real logarithm by~\eqref{eq:step}. For each of the finitely
+many remaining $L$, the original numerator and denominator in the exponential tilt are entire and
+strictly positive on the compact real square. Shrinking the common neighborhood keeps their real
+parts bounded away from zero as well.
+
+\subsection{Cancellation at an intermediate scale}
+
+Keep $m_*=N-k$ fixed. For each fixed $m\ge m_*$ take $L$ with $N\ge m+1$ and
+put $i=N-m$, so $1\le i\le k$. Set
+\begin{equation*}
+             \widehat P_i=T_{0:i}P_0,\qquad
+             \widehat Q_i=T_{0:i}Q_0 .
+\end{equation*}
+
+We compare three even potentials at level~$i$. The full iteration gives~$F_i^+$, the purely
+thermal iteration gives~$F_i^0$, and retaining only its linear part gives~$\widehat P_i$. The
+difference~$F_i^+-F_i^0$ has two factors of the magnetic scale ratio. The potentially larger
+purely thermal error occurs in~$F_i^0-\widehat P_i$.
+
+For real $(z,h)\in[-K,K]^2$, \eqref{eq:remainder} and
+\eqref{eq:even} imply
+\begin{equation*}
+ \begin{aligned}
+ \|F_i^0-\widehat P_i\|_i&\lesssim\alpha_{ik}^2,&
+ \|F_i^+-F_i^0\|_i&\lesssim\rho_{ik}^2,&
+ \|F_i^--\widehat Q_i\|_i&\lesssim\rho_{ik}\alpha_{ik}.
+ \end{aligned}
+\end{equation*}
+Subtract the linear approximation only after taking the logarithm
+of the ratio. By \eqref{eq:Dform},
+\begin{equation}\label{eq:cancel}
+ \begin{aligned}
+ \Lambda_L(z,h)-\D_i(\widehat P_i,\widehat Q_i)
+ ={}&\sum_{j<i}\{C_j(F_j)-C_j(F_j^0)\}\\
+ &+\Psi_i(F_i^+)-\Psi_i(F_i^0)\\
+ &+\D_i(F_i^+,F_i^-)-\D_i(\widehat P_i,\widehat Q_i).
+ \end{aligned}
+\end{equation}
+
+The middle line compares the two even potentials before and after restoring the magnetic input.
+This is where the square of~$\rho_{ik}$ is essential. In the last line the purely thermal error
+occurs inside the difference of two log ratios, so its cost will be evaluated at level~$k$.
+
+Use \eqref{eq:even} and \eqref{eq:summable} on the first line,
+\eqref{eq:rough} on the second, and \eqref{eq:D1} with terminal
+level $k$ on the third. Both pairs in that line have normalized sum at most $d_*/2$
+by the choice of $m_*$. Thus
+\begin{equation}\label{eq:cut}
+ \begin{aligned}
+ |\Lambda_L(z,h)-\D_i(\widehat P_i,\widehat Q_i)|
+ &\lesssim n_i\rho_{ik}^2+
+      n_k\left(\frac{\alpha_{ik}^2+\rho_{ik}^2}{\alpha_{ik}}
+                         +\alpha_{ik}\right)\\
+ &\lesssim_K B^{-(2y_h-3-2\gamma)(m-m_*)}
+                    +B^{-(y_t-\gamma)(m-m_*)} .
+ \end{aligned}
+\end{equation}
+Here~$\rho_{ik}^2/\alpha_{ik}\lesssim\alpha_{ik}$ by~\eqref{eq:ratios}, and~$n_k$ depends only on
+the chosen compact set. The pure thermal error $F_i^0-\widehat P_i$ enters only in the last
+line of \eqref{eq:cancel}, at cost $O(n_k\alpha_{ik})$.
+Estimating the logarithms separately would cost $O(n_i\alpha_{ik}^2)$,
+which need not vanish. Decay by power counting at that cost would require $2y_t>3$, or $2\de<3$.
+The difference only requires $y_t>0$ for the thermal error.
+
+\subsection{The limit at fixed relative scale}
+
+Fix $m$ and put $\delta=B^{-m}$. By \eqref{eq:linear} and the
+tower property,
+\begin{equation}\label{eq:averages}
+ \begin{aligned}
+ {}[\widehat P_i]&=\frac z{L^3}
+ \sum_{x\in\T_L}\sum_{\ell=1}^3
+ \frac{\proj_{x,\delta L}(\sigma_{e(x,\ell)}-\pi_L\sigma_{e(x,\ell)})}{d_L},\\
+ {}[\widehat Q_i]&=\frac h{L^3}\sum_{x\in\T_L}
+                    b_L\proj_{x,\delta L}\sigma_x .
+ \end{aligned}
+\end{equation}
+
+In each term the center is unchanged through all $i$ steps, so the projections compose to the
+single one at radius $\delta L$. The bond coefficient uses $\tau_L=L^3d_L$.
+
+Denote the first and second variables in~\eqref{eq:joint} at $x=\lfloor Lu\rfloor$ by
+$A_{L,\ell}(u)$ and $D_L(u)$, respectively. The half-open cells have volume $L^{-3}$ and their
+boundaries are null. For nonnegative integers $p,q$,
+\[
+ \begin{aligned}
+ &\pi_L\bigl([\widehat P_i]^p[\widehat Q_i]^q\bigr)\\
+ &\quad=z^p h^q\sum_{\ell_1,\ldots,\ell_p=1}^3
+   \int_{(\T^3)^{p+q}}\pi_L\left[
+    \prod_{a=1}^p A_{L,\ell_a}(u_a)
+    \prod_{b=1}^q D_L(u_{p+b})\right]\dd\mathbf u .
+ \end{aligned}
+\]
+For each list of directions the integrand converges by Section~\ref{sec:joint}, since $\lfloor
+Lu\rfloor/L\to u$ even when some centers coincide. It is bounded by $C_\delta^{p+q}$. Dominated
+convergence gives all mixed moments.
+At fixed~$m$ both sums are uniformly bounded. On their common bounded range the exponential series
+converges uniformly, so the two exponential expectations have positive limits for real parameters.
+Thus~$\D_i(\widehat P_i,\widehat Q_i)$ converges at this scale.
+
+Given an error tolerance, first take $m$ large in~\eqref{eq:cut}, then compare two large sizes at
+this fixed $m$. Thus $\Lambda_L$ is pointwise Cauchy on $\R^2$. The continuous partitions require
+no divisibility of $L$.
+
+The local holomorphic bounds give a normal family. Any two limits
+agree on the real square, hence successively in the complex $z$ and
+$h$ variables by the identity theorem. Cauchy's formula gives local
+uniform convergence of every fixed derivative. By \eqref{eq:critvar},
+\begin{equation*}
+ V(0)=\lim_{L\to\infty}V_L(0)=\E[\Phi_{\per}(1)^2]>0 .
+\end{equation*}
+\subsection{Large magnetic fields}
+
+Fix $K$ and $h\ge1$ before sending $L$ to infinity. The threshold on $L$ may depend on both, while
+the comparison constants below are uniform in $h$. We use boxes in which the magnetic tilt of a
+typical critical spin sum is of order one. Their number gives the power $3/y_h$, and the relative
+thermal scale supplies the improvement in a difference of temperatures.
+
+For $h\ge1$ set $j=\lfloor h^{1/y_h}\rfloor$. Place $j^3$ disjoint cubes
+of side $R=\lfloor L/(8j)\rfloor$ on the torus, and let $M_a$ denote
+their spin sums. Expand the exponentials and use nonnegative spin
+moments and \eqref{eq:gks}. The cube estimate in Section~\ref{sec:torus}
+then gives
+\begin{equation*}
+ \begin{aligned}
+ \pi_L e^{h M_L/S_L}
+ &\ge\prod_{a=1}^{j^3}\pi_L e^{h M_a/S_L}
+ \ge\prod_{a=1}^{j^3}\left(1+\frac{h^2\pi_L M_a^2}{2S_L^2}\right)
+ \ge(1+c h^2 S_R^2/S_L^2)^{j^3},\\
+ \Lambda(0,h)&\ge j^3\log(1+c h^2(8j)^{-2y_h})\gtrsim h^{3/y_h}.
+ \end{aligned}
+\end{equation*}
+In the second line we let $L\to\infty$ at fixed $h$, using \eqref{eq:spin}.
+
+The first inequality drops the other sites from the series and applies positive correlation to
+monomials in distinct cubes. Since $j\le h^{1/y_h}<j+1\le2j$, the limiting logarithm is bounded
+below by a positive constant and $j^3\asymp h^{3/y_h}$.
+
+For the upper bounds choose $c_K>0$ independently of $h$ and take $k=N-m$ with
+$B^{-1}c_Kh^{-1/y_h}<B^{-m}\le c_Kh^{-1/y_h}$.
+At fixed $h$, \eqref{eq:spin} and \eqref{eq:dlimit} give
+$S_{r_k}/S_L\to B^{-my_h}$ and $\tau_{r_k}/\tau_L\to B^{-my_t}$.
+Take $c_K$ small enough that for $|z|\le K$ and large $L$, \eqref{eq:cost}
+allows us to apply~\eqref{eq:D0}--\eqref{eq:D1} directly to the initial inputs.
+Thus only the terminal level $k$ is needed.
+Use $K=1$ at $z=0$, and change only the thermal input in the
+difference. In~\eqref{eq:D1} the magnetic contribution then vanishes, and the normalized thermal
+difference is bounded by a constant times~$|z|\tau_{r_k}/\tau_L$. Multiplication by~$n_k=B^{3m}$
+and passage to the limit yield~\eqref{eq:largefield} since
+\begin{equation*}
+ \Lambda(0,h)\lesssim B^{3m}\lesssim h^{3/y_h},\qquad
+ |\Lambda(z,h)-\Lambda(0,h)|\lesssim_K B^{(3-y_t)m}
+                        \lesssim_K h^{\de/y_h}.
+\end{equation*}
+
+\section{Strict growth of the susceptibility}\label{sec:slope}
+
+We choose a box small enough to preserve the local response under a temperature shift, yet large
+enough to detect the desired derivative. The first step is to control the relative response of any
+spin sum by that of the constant mode.
+
+\subsection{From a local spin sum to the constant mode}
+
+\begin{lemma}[Comparison with the constant mode]\label{lem:matrix}
+For $\beta>0$ and any nonzero $f\in\R^{\T_L}$,
+\begin{equation}\label{eq:matrix}
+ \partial_\beta\log\E_{L,\beta}\left(\sum_x f_x\sigma_x\right)^2
+       \le 2\partial_\beta\log\chi_L(\beta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $G(x,y)=\E_{L,\beta}(\sigma_x\sigma_y)$ and $\chi=\chi_L(\beta)$.
+For $e=\{i,j\}$ differentiate in its coupling alone and set
+$D_e=\partial_{J_e}G$ at~$J\equiv\beta$. We use the following consequence of Ding, Song and
+Sun~\cite[Corollary~1.3]{DSS}. For every real vector~$w$, the covariance of~$\sigma_i,\sigma_j$ in
+the field~$tw$ is maximal at~$t=0$. Its second derivative
+there is the quadratic form of the fourth cumulant matrix
+$H_e(x,y)=\cum(\sigma_i,\sigma_j,\sigma_x,\sigma_y)$, so $H_e\preceq0$.
+
+Indeed, two field derivatives of the log partition function give the covariance, and two more in
+direction $w$ give $w^\top H_e w$. For the signed-field argument see~\cite[(3.5)]{H}
+and~\cite[p.~4, between (1.9) and (1.10)]{Thermal}. See also the single-bond decomposition
+in the proof of~\cite[Lemma~A.9]{Both}.
+For orthogonal residuals and Fourier modes along a plane see~\cite[proof of Lemma~4]{Fourth}
+and~\cite[Lemma~5.1 and the argument following (5.3)]{Infra}.
+Here we choose a residual separately for each bond.
+
+Take the one-site orthogonality condition in the residual calculation
+of Huang~\cite[Proposition~7.1, (27), and its proof]{HB}.
+For a real vector~$w$ with $(Gw)_i=0$, expansion of the fourth cumulant gives
+\begin{equation*}
+ w^\top D_e w=w^\top H_e w+2(Gw)_i(Gw)_j\le0 .
+\end{equation*}
+The same sign holds for $w^*D_e w$ when $w$ is complex, by taking
+real and imaginary parts.
+
+Let $f$ be a Fourier character of modulus one, $Gf=\lambda f$. Full support of the
+spin law gives $\lambda>0$. Set $q=\lambda/\chi$ and $t_e=\one^\top D_e\one$.
+For each bond $e=\{i,j\}$ choose either endpoint $i$ and apply the inequality
+to $w=f-qf_i\one$. Indeed, $G\one=\chi\one$, so $(Gw)_i=0$.
+Since $D_e$ has nonnegative entries by~\eqref{eq:gks},
+\begin{equation*}
+ f^*D_e f
+ \le 2q\Re\!\left(\overline{f_i}\,\one^\top D_e f\right)-q^2t_e
+ \le 2q\,t_e .
+\end{equation*}
+Summing over bonds gives $L^3\lambda'\le 2qL^3\chi'$.
+By translation invariance at every homogeneous coupling, $G$ and $G'$ are
+diagonal in the same Fourier basis. Hence $G'\preceq 2(\chi'/\chi)G$.
+Taking a real quadratic form proves \eqref{eq:matrix}.
+\end{proof}
+
+\subsection{A positive response in a critical box}\label{sec:positive}
+
+Following the proof of~\cite[Proposition~3.3, p.~15]{Mass}, we test the energy in one region
+against two spin averages in another. Separation allows the matching estimate~\eqref{eq:matching}
+at criticality. We transfer the response to the torus before using nonnegativity to enlarge the
+set of bonds in the temperature derivative.
+
+For $r_*\le r\le c_1L$, with $r_*$ sufficiently large, we construct observables supported in
+a cube of radius $5r$,
+\begin{equation}\label{eq:local}
+ U=\frac1{\tau_r}\sum_e g_e(\sigma_e-\pi_L\sigma_e),\qquad
+ Y=\frac1{S_r}\sum_x f_x\sigma_x,\qquad
+ 0\le g_e\le1,\quad 0\le f_x\le C .
+\end{equation}
+We choose the weights to satisfy
+\begin{equation}\label{eq:response}
+              \Cov_{\pi_L}(U,Y^2)\ge c_2>0,\qquad \pi_L Y^2\le C .
+\end{equation}
+With the profiles of~\eqref{eq:matching} fixed, choose $\theta>0$ small enough that $1/\theta\ge
+A$, subject also to the error bound below. Put $s=\lfloor\theta r\rfloor\ge s_0$ for $r$
+sufficiently large and take
+$Y=Y_s^{(1)}+Y_s^{(2)}$ from \eqref{eq:matching}.
+The weights satisfy $b_s s^{-3}=S_s^{-1}\lesssim_\theta S_r^{-1}$.
+The selected bonds lie near~$3r e_1$. Set
+\begin{equation*}
+ \mathcal A_r=\{e(x,1): |x-3r e_1|_\infty\le r/10\},\qquad
+ g_e=\one_{\{e\in\mathcal A_r\}}\,.
+\end{equation*}
+For~$e=e(x,1)\in\mathcal A_r$ let~$Z_e=\proj_{x,r/2}\sigma_e^\circ$.
+The balls $B_r$ and $B_{r/2}(x)$ are separated. Thus for $F$ supported
+in $B_r$, the spatial Markov property gives
+\begin{equation*}
+ \Cov_{\Pc}(\sigma_e,F)=\Ec[Z_e F^\circ]
+                       =\Ec[Z_e\proj_{0,r} F^\circ] .
+\end{equation*}
+
+Indeed, $F^\circ$ is measurable outside $B_{r/2}(x)$, while the outer vertex boundary supporting
+$Z_e$ lies outside $B_r$.
+
+Use $F=Y_s^{(1)}Y_s^{(2)}-\kappa\sigma_{e_0}$ with $R=r$ in
+\eqref{eq:matching}. Since $\|Z_e\|_2=d_{r/2}\lesssim d_r$,
+\begin{equation*}
+ \begin{aligned}
+ \Cov_{\Pc}(\sigma_e,Y_s^{(1)}Y_s^{(2)})
+ &\ge\kappa\Cov_{\Pc}(\sigma_e,\sigma_{e_0})-C\kappa d_r^2\theta^\omega\\
+ &\ge(c-C\theta^\omega)\kappa d_r^2
+ \gtrsim d_r^2/d_s\gtrsim_\theta d_r .
+ \end{aligned}
+\end{equation*}
+Here we used \eqref{eq:bond} and \eqref{eq:dpower}, choosing
+$C\theta^\omega<c/2$.
+
+The last comparison uses the lower bound for $d_r/d_s$ as $s/r\to\theta$. The matching coefficient
+may depend on $s,r$, but the comparison constants in~\eqref{eq:matching} are uniform. With
+$\theta$ fixed we can choose $c_1$ small and $r_*$ large.
+
+In the common lift take a separating cube of radius $\lfloor L/4\rfloor$ around the cube
+of radius $5r$. For $c_1$ sufficiently small, the comparison following~\eqref{eq:dom} bounds
+the density error on the inner cube by $C b_{5r}/b_{\lfloor L/4\rfloor}\le C' b_r/b_L$,
+where the last inequality follows from~\eqref{eq:bpower} uniformly for $r_*\le r\le c_1L$.
+
+Put $H=Y_s^{(1)}Y_s^{(2)}$. The row sum in~\eqref{eq:spin} gives
+$\Ec[(Y_s^{(\ell)})^2]\lesssim1$, hence $\Ec|H|\lesssim1$. Comparing the bond $\sigma_e$
+directly would give only an $O(b_r/b_L)$ error. Instead, for either law $\lambda=\Pc,\pi_L$,
+the common exterior kernel gives $\Cov_\lambda(\sigma_e,H)=\Cov_\lambda(Z_e,H)$.
+By~\eqref{eq:predict}, $\|Z_e\|_\infty\lesssim d_r$. Comparing the product and both means
+on the smaller cube now gives
+\begin{equation*}
+ |\Cov_{\pi_L}(Z_e,H)-\Cov_{\Pc}(Z_e,H)|
+  \lesssim_\theta (b_r/b_L)d_r .
+\end{equation*}
+
+The density error multiplies $\Ec|Z_e H|$ for the product and $\Ec|Z_e|\,\Ec|H|$ for
+the means. Both quantities are $O(d_r)$.
+
+By \eqref{eq:bpower} this costs at most half the preceding lower
+bound if $c_1$ is small enough.
+By \eqref{eq:gks} and $|\mathcal A_r|\asymp r^3$,
+\begin{equation*}
+ \Cov_{\pi_L}(U,Y^2)\ge
+ \frac2{\tau_r}\sum_{e\in\mathcal A_r}
+          \Cov_{\pi_L}(\sigma_e,H)
+ \gtrsim_\theta\frac{r^3 d_r}{\tau_r}=1 .
+\end{equation*}
+The upper bound on $\pi_L Y^2$ follows from \eqref{eq:dom}.
+\subsection{A local perturbation under a change of temperature}
+
+Take $r=r_i$ in~\eqref{eq:local}. To compare the responses at $\bc+z/\tau_L$ and $\bc$,
+consider
+\begin{equation}\label{eq:J}
+ J_i(z,a,h)=
+ \log\frac{\pi_L\exp(z\mathcal E_L/\tau_L+aU+hY)}
+               {\pi_L\exp(z\mathcal E_L/\tau_L+aU)} .
+\end{equation}
+The parameter $a$ couples to $U$. At $\beta=\bc+z/\tau_L$, spin symmetry gives
+$\partial_h^2 J_i=\E_{L,\beta}Y^2$ and $\partial_a\partial_h^2 J_i=\Cov_{L,\beta}(U,Y^2)$
+when $a=h=0$.
+
+\begin{lemma}[Stability of a local perturbation]\label{lem:local}
+Let $r_*\le r_i\le c_1L$ and take $U,Y$ as in~\eqref{eq:local}--\eqref{eq:response}
+with $r=r_i$. Assume that a single cube of radius $5r_i$ contains every site $x$ with
+$f_x\ne0$ and both endpoints of every bond $e$ with $g_e\ne0$. Keep this cube and
+the weights fixed as $z$ varies. There are
+constants $\epsilon,\eta>0$ and $C<\infty$ independent of $i,L$ such that if $i\le k$,
+$r_k\le c_0 L$, $z\in\R$ and $|z|\tau_{r_k}/\tau_L\le\epsilon$, then
+$J_i(z,a,h)$ has a holomorphic branch for $|a|,|h|\le\epsilon$, zero
+at $h=0$, with
+\begin{equation}\label{eq:localbound}
+ |J_i(z,a,h)-J_i(0,a,h)|\le C B^{-\eta(k-i)}.
+\end{equation}
+The same bound, with a constant depending on the orders, holds for all
+fixed derivatives in $a,h$ at $(0,0)$.
+\end{lemma}
+
+The issue is uniformity in the number of terminal blocks. The compact-set argument of
+Section~\ref{sec:limit} allowed constants depending on this number. Here the local perturbation
+has to be estimated by its total size. We use the relative number of blocks inside the box until
+level~$i$, and a contraction of the total norm thereafter.
+
+\begin{proof}
+In the expansion of Section~\ref{sec:expansion}, assign each spin
+$\sigma_x$ and each bond $e(x,\ell)$ to the block containing $x$ as in
+\eqref{eq:start}.
+In~\eqref{eq:J} the numerator evolves by $F_j=F_j(z,a,h)$ and the denominator by
+$F_j(z,a,0)$. We compare both with the even background $P_j=F_j(z,0,0)$.
+At $h=0$ the two evolutions coincide, though they generally differ from $P_j$
+when $a\ne0$. Put
+\begin{equation*}
+ D_j=F_j-P_j,\qquad u_j=z\,\tau_{r_j}/\tau_L\quad(0\le j\le k),\qquad
+ m_j=n_j/n_i=(r_i/r_j)^3\quad(0\le j\le i).
+\end{equation*}
+Then $u_j=\alpha_{jk}u_k$ for $j\le k$. All complex disks used below
+can be taken with a fixed margin by decreasing~$\epsilon$. In particular,~$m_0=n_0/n_i$ is the number of initial blocks in a level-$i$ block.
+
+\step{Up to the box scale}
+Apply the proof of Lemma~\ref{lem:iteration} to the pair $(P_j,F_j)$
+evolving componentwise, with norm and scalar map
+\begin{equation*}
+ \|(P,F)\|_{*,j}=\max\{\|P\|_j,\|F\|_j,m_j^{-1}|F-P|_{\Sigma,j}\},
+ \qquad C_j^*(P,F)=n_i\{C_j(F)-C_j(P)\}.
+\end{equation*}
+
+To see the linear estimate for the third entry, take levels~$\ell\le j\le i$. The bound for an even difference contains the factor
+\begin{equation*}
+ \frac{m_\ell}{m_j}\frac{d_{r_j}}{d_{r_\ell}}
+   =\left(\frac{r_j}{r_\ell}\right)^3\frac{d_{r_j}}{d_{r_\ell}}
+   =\alpha_{\ell j}^{-1}\,.
+\end{equation*}
+For an odd difference the corresponding factor is~$(m_\ell/m_j)(b_{r_\ell}/b_{r_j})=\rho_{\ell j}^{-1}$.
+
+Thus the linear bounds \eqref{eq:lin} hold also for the third entry
+by \eqref{eq:linsum} and \eqref{eq:volume}. For the nonlinear part,
+integrate \eqref{eq:marked} on the segment from $P$ to $F$. Since
+$m_j/m_{j+1}=B^3$ and $n_i/n_j=1/m_j$, this gives
+\begin{equation*}
+ \| (\N_j(P),\N_j(F))\|_{*,j+1}+n_j^{-1}|C_j^*(P,F)|
+       \lesssim \|(P,F)\|_{*,j}^2 \qquad(j<i)\,.
+\end{equation*}
+For instance,~\eqref{eq:marked} gives
+\begin{equation*}
+ |\N_j(F)-\N_j(P)|_{\Sigma,j+1}
+ \le C_B\max\{\|P\|_j,\|F\|_j\}\,|F-P|_{\Sigma,j}\,.
+\end{equation*}
+Dividing by~$m_{j+1}$ costs the fixed factor~$m_j/m_{j+1}$. For the scalar difference the analogous estimate is multiplied by~$n_i/n_j$.
+
+The first two entries use~\eqref{eq:quadratic}. The parity identities and analyticity are unchanged. These are all the inputs to the proof of Lemma~\ref{lem:iteration}.
+
+The common cube meets $O((r_i/r_0)^3)=O(m_0)$ initial blocks, which contain all
+the terms of~\eqref{eq:local}.
+Thus the even and odd parts of the initial pair have norms at most
+$C(|u_i|+|a|)\alpha_{0i}$ and $C|h|\rho_{0i}$, respectively.
+For~$j<k$ write
+\begin{equation*}
+ c_j(z)=C_j(F_j(z,a,h))-C_j(F_j(z,a,0))\,.
+\end{equation*}
+For $j<i$ both terms have the same background $P_j=F_j(z,0,0)$, so
+\[
+ c_j(z)=\frac{C_j^*(P_j,F_j(z,a,h))-C_j^*(P_j,F_j(z,a,0))}{n_i}.
+\]
+On fixed small complex disks in $u_i,a,h$, estimates~\eqref{eq:iteration} and~\eqref{eq:even}
+for the pair yield
+\begin{equation*}
+ |D_i|_{\Sigma,i}\lesssim |u_i|+|a|+|h|,\qquad
+ |c_j(z)|\lesssim m_j |h|^2\rho_{ji}^2\quad(j<i)\,.
+\end{equation*}
+Dividing by $n_i$ converts the factor $n_j$ in~\eqref{eq:even} into $m_j=n_j/n_i$.
+Since $D_i=0$ at $a=h=0$,
+Cauchy's estimate on smaller disks gives $|D_i|_{\Sigma,i}\lesssim |a|+|h|$.
+By \eqref{eq:summable}, $\sum_{j<i}m_j\rho_{ji}^2\lesssim1$.
+Cauchy's estimate in $u_i$ therefore gives
+\begin{equation}\label{eq:scalarbelow}
+ \left|\sum_{j<i}(c_j(z)-c_j(0))\right|\lesssim |u_i|.
+\end{equation}
+
+\step{Above the box scale}
+In the total norm each linear step is a strict contraction. Indeed
+a large index loses a factor at most $e^{-K_0/2}$ in weight by
+\eqref{eq:cover}. For a small index \eqref{eq:predict} bounds the
+ratio by $C_{K_0}(B^{-\ds+\gamma}+B^{-\de+\gamma})$ and the weight
+does not increase. Choose $K_0$ and then $B$ large enough from the
+outset that both factors are at most $1/4$.
+
+Put $p_j=|D_j|_{\Sigma,j}$. For $i\le j<k$, \eqref{eq:marked} now gives
+\begin{equation*}
+ p_{j+1}\le \{1/4+C_B(\|P_j\|_j+p_j)\}p_j .
+\end{equation*}
+Put $\xi=\log_B 2$. On a fixed small complex disk in $u_k$, $\|P_j\|_j\lesssim
+|u_k|\alpha_{jk}$ by Lemma~\ref{lem:iteration}. Shrink the disks so that
+$C_B(\sup_{j\le k}\|P_j\|_j+p_i)\le 1/4$. Inductively
+$p_{j+1}\le p_j/2$, hence
+\begin{equation}\label{eq:decay}
+ p_j\lesssim (|a|+|h|)B^{-\xi(j-i)}\qquad(i\le j\le k).
+\end{equation}
+For~$i\le j<k$ take~$j$ as the terminal level in~\eqref{eq:decay}. Subtract~$C_j(P_j)$ from both
+terms defining~$c_j(z)$ and apply~\eqref{eq:marked} along the two segments from the background.
+The resulting estimate on a fixed small disk in~$u_j$ is
+\begin{equation*}
+ |c_j(z)|\lesssim |D_j(z,a,h)|_{\Sigma,j}+|D_j(z,a,0)|_{\Sigma,j}
+ \lesssim B^{-\xi(j-i)}\,.
+\end{equation*}
+
+To compare with the value at zero, regard the background parameter as~$u_j$, so that the earlier
+parameters are~$u_\ell=\alpha_{\ell j}u_j$ for~$\ell\le j$. Let $r$ be a common
+radius for the estimates stopped at any~$j$. By~\eqref{eq:ratios} there is a
+constant $C_\alpha\ge1$ bounding every $\alpha_{\ell j}$ for $\ell\le j$.
+Restricting $|u_k|$ once to $r/(2C_\alpha)$ gives $|u_j|\le r/2$ for all $j\le k$.
+
+Cauchy's estimate supplies an additional factor~$|u_j|$ in the difference. Thus for
+$0<\eta<\min(\xi,y_t-\gamma)$,
+\begin{equation}\label{eq:scalarabove}
+ \sum_{j=i}^{k-1}|c_j(z)-c_j(0)|
+ \lesssim\sum_{j=i}^{k-1}B^{-\xi(j-i)}|u_j|
+ \lesssim B^{-\eta(k-i)}
+\end{equation}
+by~\eqref{eq:ratios}. Indeed, after factoring out~$B^{-\eta(k-i)}$, the two remaining exponent
+differences are strictly positive. The sum is bounded by a geometric series even
+when~$\xi=y_t-\gamma$.
+
+\step{The terminal expectation}
+Now let $z$ be real and define
+$\widehat\pi_z(\dd\sigma)=e^{[P_k]}\pi_L(\dd\sigma)/\pi_L e^{[P_k]}$.
+This is a probability measure. By \eqref{eq:decay}, independently
+of $n_k$,
+\begin{equation*}
+ \left|\widehat\pi_z e^{[D_k(z,a,h)]}-1\right|
+ \le e^{p_k}-1\lesssim (|a|+|h|)B^{-\xi(k-i)}\le\tfrac12.
+\end{equation*}
+
+Here $z$ must be real. The tilt costs no factor depending on $n_k$.
+
+The same bound holds at~$h=0$. By~\eqref{eq:step} we may take
+\begin{equation*}
+ J_i(z,a,h)=\sum_{j<k}c_j(z)
+       +\log\widehat\pi_z e^{[D_k(z,a,h)]}
+       -\log\widehat\pi_z e^{[D_k(z,a,0)]}.
+\end{equation*}
+The two logarithms are $O(B^{-\xi(k-i)})$ both at $z$ and at zero.
+Combine \eqref{eq:scalarbelow} and \eqref{eq:scalarabove} with
+$|u_i|\lesssim B^{-(y_t-\gamma)(k-i)}$ to obtain \eqref{eq:localbound}.
+The derivative bounds follow by the Cauchy integral formula.
+\end{proof}
+\subsection{Proof of the differential inequality}
+
+The distance $\ell$ from the system size makes the effective temperature shift small. A further
+$m$ steps make the derivative error smaller than the positive response.
+
+Fix $0<a_0\le c_0$ with $a_0^{y_t}<\epsilon/2$. For each $z\in\R$ take $\ell$ such that
+\begin{equation*}
+ B^{-1}a_0(1+|z|)^{-1/y_t}<B^{-\ell}\le a_0(1+|z|)^{-1/y_t},
+ \qquad k=N-\ell,\qquad i=k-m .
+\end{equation*}
+Fix $m$ independently of $z$, so large that $c_0B^{-m}\le c_1$ and the error for
+$\partial_a\partial_h^2$ in Lemma~\ref{lem:local} is at most $c_2/2$.
+As $L\to\infty$, eventually $r_*\le r_i\le c_1L$ and by~\eqref{eq:dlimit}
+\begin{equation*}
+ |z|\tau_{r_k}/\tau_L\to |z|B^{-\ell y_t}<\epsilon,\qquad
+ \tau_{r_i}/\tau_L\to B^{-(\ell+m)y_t}\gtrsim (1+|z|)^{-1}.
+\end{equation*}
+
+In the second comparison the lower constant can be taken to be~$a_0^{y_t}B^{-(m+1)y_t}$. This
+constant is independent of~$z$, although the threshold on~$L$ may depend on~$z$. In
+particular~$\beta$ below is positive for sufficiently large~$L$.
+
+Use the construction of Section~\ref{sec:positive} at $r=r_i$.
+At $\beta=\bc+z/\tau_L$ spin symmetry, \eqref{eq:response} and
+Lemma~\ref{lem:local} now give
+\begin{equation*}
+ \Cov_{L,\beta}(U,Y^2)=\partial_a\partial_h^2 J_i(z,0,0)\ge c_2/2,
+ \qquad 0<\E_{L,\beta}Y^2=\partial_h^2 J_i(z,0,0)\le C .
+\end{equation*}
+
+Indeed the tilt by~$aU$ preserves spin reversal at~$h=0$. Differentiating twice in~$h$ gives the
+second moment of~$Y$ under this tilt. The derivative in~$a$ then gives its covariance with~$U$.
+The centering constant used in~$U$ plays no role in this covariance.
+
+By \eqref{eq:gks}, the weights in \eqref{eq:local} give
+$\partial_\beta\E_{L,\beta}Y^2\ge\tau_{r_i}\Cov_{L,\beta}(U,Y^2)$. In fact, expand~$Y^2$ into spin
+pairs with nonnegative coefficients. The derivative sums their covariances with every bond,
+whereas the expression on the right weights each such covariance by~$g_e\in[0,1]$.
+Hence Lemma~\ref{lem:matrix} implies
+\begin{equation*}
+ V_L'(z)=\frac{V_L(z)}{\tau_L}\partial_\beta\log\chi_L(\beta)
+ \ge \frac{V_L(z)}{2\tau_L}\,
+       \frac{\partial_\beta\E_{L,\beta}Y^2}{\E_{L,\beta}Y^2}
+ \gtrsim V_L(z)\frac{\tau_{r_i}}{\tau_L}.
+\end{equation*}
+All comparison constants are independent of $z$. Passing to the limit
+by Section~\ref{sec:limit} gives \eqref{eq:slope} and completes the
+proof of Lemma~\ref{lem:limits}.\hfill$\square$
+
+\par\medskip
+\phantomsection
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{5pt}\interlinepenalty=10000
+
+\bibitem{ADS}
+M.~Aizenman, H.~Duminil-Copin and V.~Sidoravicius.
+\href{https://doi.org/10.1007/s00220-014-2093-y}{Random currents and continuity of Ising model's
+spontaneous magnetization}.
+\emph{Commun. Math. Phys.} \textbf{334} (2015), 719--742. \href{https://arxiv.org/abs/1311.1937v3}{arXiv:1311.1937v3}.
+
+\bibitem{GWd}
+S.~Akiyama, R.~G.~Jha, J.~Maeda, Y.~Tanizaki and J.~Unmuth-Yockey.
+\href{https://doi.org/10.1103/ywhr-lt6w}{Tensor renormalization group approach to critical
+phenomena via symmetry-twisted partition functions}.
+\emph{Phys. Rev. D} \textbf{113} (2026), 074502.
+\href{https://arxiv.org/abs/2601.02681v2}{arXiv:2601.02681v2}.
+
+\bibitem{Ball}
+H.~G.~Ballesteros, L.~A.~Fern\'andez, V.~Mart\'in-Mayor, A.~Mu\~noz Sudupe,
+G.~Parisi and J.~J.~Ruiz-Lorenzo.
+\href{https://doi.org/10.1088/0305-4470/32/1/004}{Scaling corrections: site percolation and
+Ising model in three dimensions}.
+\emph{J. Phys. A Math. Gen.} \textbf{32} (1999), 1--13.
+\href{https://arxiv.org/abs/cond-mat/9805125v2}{arXiv:cond-mat/9805125v2}.
+
+\bibitem{BDRtails}
+I.~Balog, B.~Delamotte and A.~Ran\c{c}on.
+\href{https://doi.org/10.21468/SciPostPhys.18.4.119}{Universal and non-universal large deviations in critical systems}.
+\emph{SciPost Phys.} \textbf{18} (2025), 119.
+\href{https://arxiv.org/abs/2409.01250v3}{arXiv:2409.01250v3}.
+
+\bibitem{BRD}
+I.~Balog, A.~Ran\c{c}on and B.~Delamotte.
+\href{https://doi.org/10.1103/PhysRevLett.129.210602}{Critical probability distributions of the
+order parameter from the functional renormalization group}.
+\emph{Phys. Rev. Lett.} \textbf{129} (2022), 210602. \href{https://arxiv.org/abs/2206.03769v2}{arXiv:2206.03769v2}.
+\href{https://doi.org/10.1103/v9x5-q2tp}{Erratum}, \emph{Phys. Rev. Lett.} \textbf{136} (2026), 229901.
+
+\bibitem{BI}
+B.~Bayraktaroglu and K.~Izyurov. Critical Ising correlations on a torus.
+Preprint, \href{https://arxiv.org/abs/2506.11324v1}{arXiv:2506.11324v1} (2025).
+
+\bibitem{BJ}
+B.~A.~Berg and W.~Janke.
+\href{https://doi.org/10.1103/PhysRevLett.98.040602}{Wang--Landau multibondic cluster
+simulations for second-order phase transitions}.
+\emph{Phys. Rev. Lett.} \textbf{98} (2007), 040602.
+\href{https://arxiv.org/abs/cond-mat/0610647v2}{arXiv:cond-mat/0610647v2}.
+
+\bibitem{B81}
+K.~Binder. \href{https://doi.org/10.1007/BF01293604}{Finite size scaling analysis of Ising model
+block distribution functions}.
+\emph{Z. Phys. B} \textbf{43} (1981), 119--140.
+
+\bibitem{BLH}
+H.~W.~J.~Bl\"ote, E.~Luijten and J.~R.~Heringa.
+\href{https://doi.org/10.1088/0305-4470/28/22/007}{Ising universality in three dimensions:
+a Monte Carlo study}. \emph{J. Phys. A Math. Gen.} \textbf{28} (1995), 6289--6313.
+
+\bibitem{Reply}
+S.~T.~Bramwell, K.~Christensen, J.-Y.~Fortin, P.~C.~W.~Holdsworth, H.~J.~Jensen,
+S.~Lise, J.~M.~L\'opez, M.~Nicodemi, J.-F.~Pinton and M.~Sellitto.
+\href{https://doi.org/10.1103/PhysRevLett.87.188902}{Bramwell et al. Reply}.
+\emph{Phys. Rev. Lett.} \textbf{87} (2001), 188902.
+\href{https://arxiv.org/abs/cond-mat/0109107v1}{arXiv:cond-mat/0109107v1}.
+
+\bibitem{Bre}
+E.~Br\'ezin. \href{https://doi.org/10.1051/jphys:0198200430101500}{An investigation of finite size scaling}.
+\emph{J. Physique} \textbf{43} (1982), 15--22.
+
+\bibitem{Bruce}
+A.~D.~Bruce. \href{https://doi.org/10.1088/0022-3719/14/25/012}{Probability density
+functions for collective coordinates in Ising-like systems}.
+\emph{J. Phys. C Solid State Phys.} \textbf{14} (1981), 3667--3688.
+
+\bibitem{CEP}
+F.~Camia, O.~El Dakkak and G.~Peccati.
+\href{https://doi.org/10.1007/s11040-025-09517-z}{Power-law correction in the probability density function of the critical Ising magnetization}.
+\emph{Math. Phys. Anal. Geom.} \textbf{28} (2025), 22.
+\href{https://arxiv.org/abs/2508.16142v1}{arXiv:2508.16142v1}.
+
+\bibitem{CGN1}
+F.~Camia, C.~Garban and C.~M.~Newman. \href{https://doi.org/10.1214/13-AOP881}{Planar Ising
+magnetization field I. Uniqueness of the critical scaling limit}.
+\emph{Ann. Probab.} \textbf{43} (2015), 528--571.
+
+\bibitem{CGN2}
+F.~Camia, C.~Garban and C.~M.~Newman. \href{https://doi.org/10.1214/14-AIHP643}{Planar Ising
+magnetization field II. Properties of the critical and near-critical scaling limits}.
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{52} (2016), 146--161.
+\href{https://arxiv.org/abs/1307.3926v1}{arXiv:1307.3926v1}.
+
+\bibitem{Camp}
+I.~A.~Campbell and P.~H.~Lundow.
+\href{https://doi.org/10.1103/PhysRevB.83.014411}{Extended scaling analysis of the
+$S=1/2$ Ising ferromagnet on the simple cubic lattice}.
+\emph{Phys. Rev. B} \textbf{83} (2011), 014411.
+\href{https://arxiv.org/abs/1010.6244v3}{arXiv:1010.6244v3}.
+
+\bibitem{CLMX}
+C.-M.~Chang, R.~Liu, W.-J.~Ma and F.~Xu. From the 3D lattice Ising model to the Ising CFT II. A
+unique conformal field theory.
+Preprint, \href{https://hexagonmath.org/2612.03251v1}{Hexagon~2612.03251v1} (2026).
+
+\bibitem{CD}
+X.~S.~Chen and V.~Dohm.
+\href{https://doi.org/10.1016/S0378-4371(96)00355-X}{Order-parameter distribution function of
+finite $O(n)$ symmetric systems in an external field}.
+\emph{Physica A} \textbf{235} (1997), 555--572.
+
+\bibitem{CDSch}
+X.~S.~Chen, V.~Dohm and N.~Schultka.
+\href{https://doi.org/10.1103/PhysRevLett.77.3641}{Order-parameter distribution function of
+finite $O(n)$ symmetric systems}.
+\emph{Phys. Rev. Lett.} \textbf{77} (1996), 3641--3644.
+
+\bibitem{CDS}
+X.~S.~Chen, V.~Dohm and D.~Stauffer. \href{https://doi.org/10.1007/s100510051081}{Nonmonotonic
+external field dependence of the magnetization in a finite Ising model: theory and MC simulation}.
+\emph{Eur. Phys. J. B} \textbf{14} (2000), 699--704.
+\href{https://arxiv.org/abs/cond-mat/9907324v1}{arXiv:cond-mat/9907324v1}.
+
+\bibitem{YM3II}
+\emph{\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM3/YM3_II.pdf}{Curvature observables, dynamics, and conditional confinement in three-dimensional lattice Yang--Mills theory}}.
+Unsigned working draft, GitHub, \texttt{Yang-{}-Mills-LLM-experiment}, commit \texttt{3932084a} (2026).
+
+\bibitem{DB}
+Y.~Deng and H.~W.~J.~Bl\"ote.
+\href{https://doi.org/10.1103/PhysRevE.68.036125}{Simultaneous analysis of several models
+in the three-dimensional Ising universality class}.
+\emph{Phys. Rev. E} \textbf{68} (2003), 036125.
+
+\bibitem{DSS}
+J.~Ding, J.~Song and R.~Sun. \href{https://doi.org/10.1007/s00440-022-01132-1}{A new correlation
+inequality for Ising models with external fields}.
+\emph{Probab. Theory Related Fields} \textbf{186} (2023), 477--492.
+\href{https://arxiv.org/abs/2107.09243v3}{arXiv:2107.09243v3}.
+
+\bibitem{FL}
+A.~M.~Ferrenberg and D.~P.~Landau.
+\href{https://doi.org/10.1103/PhysRevB.44.5081}{Critical behavior of the three-dimensional
+Ising model: A high-resolution Monte Carlo study}.
+\emph{Phys. Rev. B} \textbf{44} (1991), 5081--5091.
+
+\bibitem{FXL}
+A.~M.~Ferrenberg, J.~Xu and D.~P.~Landau.
+\href{https://doi.org/10.1103/PhysRevE.97.043301}{Pushing the limits of Monte Carlo
+simulations for the three-dimensional Ising model}.
+\emph{Phys. Rev. E} \textbf{97} (2018), 043301.
+\href{https://arxiv.org/abs/1806.03558v1}{arXiv:1806.03558v1}.
+
+\bibitem{FB}
+M.~E.~Fisher and M.~N.~Barber. \href{https://doi.org/10.1103/PhysRevLett.28.1516}{Scaling theory
+for finite-size effects in the critical region}.
+\emph{Phys. Rev. Lett.} \textbf{28} (1972), 1516--1519.
+
+\bibitem{FV}
+S.~Friedli and Y.~Velenik. \href{https://doi.org/10.1017/9781316882603}{Statistical Mechanics of
+Lattice Systems: A Concrete Mathematical Introduction}.
+Cambridge University Press, Cambridge, 2017. \href{https://www.unige.ch/~velenik/smbook/Ising_Model.pdf}{Chapter~3}.
+
+\bibitem{Field}
+D.~Goel. Any magnetic field opens a 3D Ising mass gap and pins down critical exponents.
+Preprint, \href{https://hexagonmath.org/2612.03270v2}{Hexagon~2612.03270v2} (2026).
+
+\bibitem{Thermal}
+D.~Goel. Thermal critical exponents and hyperscaling proved for 3D Ising magnets.
+Preprint, \href{https://hexagonmath.org/2612.03280v1}{Hexagon~2612.03280v1} (2026).
+
+\bibitem{Beta}
+D.~Goel. The spontaneous magnetization of the 3D Ising model vanishes with exponent $\Delta/(3-E)$.
+Preprint, \href{https://hexagonmath.org/2612.04098v1}{Hexagon~2612.04098v1} (2026).
+
+\bibitem{Both}
+D.~Goel. 3D Ising critical exponents match across the phase transition, as Widom and Kadanoff predicted.
+Preprint, \href{https://hexagonmath.org/2612.04100v1}{Hexagon~2612.04100v1} (2026).
+
+\bibitem{Dynamics}
+D.~Goel. Glauber dynamics for the critical 3D Ising model mixes in polynomial time.
+Preprint, \href{https://hexagonmath.org/2612.04548v1}{Hexagon~2612.04548v1} (2026).
+
+\bibitem{Mass}
+D.~Goel. 3D Ising field theory proven unique with a mass gap above the Curie point.
+Preprint, \href{https://doi.org/10.5281/zenodo.25438018}{Zenodo~25438018}, v1 (2026).
+\href{https://github.com/david44hello/paper_3d-ising-massive-continuum-limit/blob/v1/paper/3d_ising_massive_continuum_limit_v1.tex\#L608-L773}{Lemma~3.1}.
+
+\bibitem{Particles}
+D.~Goel. Stable particles and scattering states proven in the 3D Ising scaling limit.
+Preprint, \href{https://doi.org/10.5281/zenodo.25448745}{Zenodo~25448745}, v2 (2026).
+
+\bibitem{Scatter}
+D.~Goel. \href{https://doi.org/10.5281/zenodo.25448736}{Particles proven to scatter in 3D Ising field theory}.
+Preprint, Zenodo~25448736, v2~(2026).
+
+\bibitem{GW}
+Z.-C.~Gu and X.-G.~Wen.
+\href{https://doi.org/10.1103/PhysRevB.80.155131}{Tensor-entanglement-filtering renormalization
+approach and symmetry-protected topological order}.
+\emph{Phys. Rev. B} \textbf{80} (2009), 155131.
+\href{https://arxiv.org/abs/0903.1069v2}{arXiv:0903.1069v2}.
+
+\bibitem{HPV}
+M.~Hasenbusch, K.~Pinn and S.~Vinti.
+\href{https://doi.org/10.1103/PhysRevB.59.11471}{Critical exponents of the three-dimensional
+Ising universality class from finite-size scaling with standard and improved actions}.
+\emph{Phys. Rev. B} \textbf{59} (1999), 11471--11483.
+\href{https://arxiv.org/abs/hep-lat/9806012v1}{arXiv:hep-lat/9806012v1}.
+
+\bibitem{HB}
+T.~C.~Huang. A one-bubble inequality and non-Gaussian limits of the critical three-dimensional Ising model.
+Preprint, \href{https://hexagonmath.org/2612.01421v1}{Hexagon~2612.01421v1} (2026).
+
+\bibitem{H}
+T.~C.~Huang. Construction of the three-dimensional Ising conformal field theory.
+Preprint, \href{https://hexagonmath.org/2612.02399v2}{Hexagon~2612.02399v2} (2026).
+
+\bibitem{IPZ}
+C.~Itzykson, R.~B.~Pearson and J.~B.~Zuber.
+\href{https://doi.org/10.1016/0550-3213(83)90499-6}{Distribution of zeros in Ising and gauge models}.
+\emph{Nucl. Phys. B} \textbf{220} (1983), 415--433.
+
+\bibitem{JK}
+J.~Jiang and F.~R.~Klausen.
+\href{https://arxiv.org/abs/2612.28882v1}{An upper gap for the near-critical planar Ising model}.
+Preprint, arXiv:2612.28882v1 (2026).
+
+\bibitem{KKO}
+K.~Kaneda, Y.~Okabe and M.~Kikuchi. \href{https://doi.org/10.1088/0305-4470/32/42/303}{Shape
+effects of finite-size scaling functions for anisotropic three-dimensional Ising models}.
+\emph{J. Phys. A} \textbf{32} (1999), 7263--7271.
+\href{https://arxiv.org/abs/cond-mat/9909262v1}{arXiv:cond-mat/9909262v1}.
+
+\bibitem{KNS}
+F.~Karsch, M.~Neumann and M.~Sarkar.
+\href{https://doi.org/10.1103/PhysRevD.108.014505}{Scaling functions of the three-dimensional
+$Z(2)$, $O(2)$, and $O(4)$ models and their finite-size dependence in an external field}.
+\emph{Phys. Rev. D} \textbf{108} (2023), 014505.
+\href{https://arxiv.org/abs/2304.01710v2}{arXiv:2304.01710v2}.
+
+\bibitem{KS}
+D.~G.~Kelly and S.~Sherman. \href{https://doi.org/10.1063/1.1664600}{General Griffiths'
+inequalities on correlations in Ising ferromagnets}.
+\emph{J. Math. Phys.} \textbf{9} (1968), 466--484.
+
+\bibitem{LeeYang}
+T.~D.~Lee and C.~N.~Yang. \href{https://doi.org/10.1103/PhysRev.87.410}{Statistical theory of
+equations of state and phase transitions. II. Lattice gas and Ising model}.
+\emph{Phys. Rev.} \textbf{87} (1952), 410--419.
+
+\bibitem{LMX}
+X.~Li, W.~Mei and A.~Xia. Scaling relations for the three-dimensional Ising model.
+Preprint, \href{https://arxiv.org/abs/2612.27027v1}{arXiv:2612.27027v1} (2026).
+
+\bibitem{LPS}
+Y.~Liu, R.~Panis and G.~Slade. \href{https://doi.org/10.1007/s00220-025-05321-6}{The torus plateau
+for the high-dimensional Ising model}.
+\emph{Commun. Math. Phys.} \textbf{406} (2025), 159. \href{https://arxiv.org/abs/2405.17353v2}{arXiv:2405.17353v2}.
+
+\bibitem{LCH}
+D.~Lopes Cardozo and P.~C.~W.~Holdsworth.
+\href{https://doi.org/10.1088/0953-8984/28/16/166007}{Finite-size scaling of the magnetization
+probability density for the critical Ising model in slab geometry}.
+\emph{J. Phys. Condens. Matter} \textbf{28} (2016), 166007.
+\href{https://arxiv.org/abs/1512.02488v1}{arXiv:1512.02488v1}.
+
+\bibitem{MPS}
+E.~Michta, J.~Park and G.~Slade. \href{https://doi.org/10.1002/cpa.22256}{Boundary conditions and
+universal finite-size scaling for the hierarchical $\lvert\varphi\rvert^4$ model in dimensions 4
+and higher}.
+\emph{Comm. Pure Appl. Math.} \textbf{78} (2025), 2001--2118.
+\href{https://arxiv.org/abs/2306.00896v3}{arXiv:2306.00896v3}.
+
+\bibitem{Fourth}
+Nihilist Narwhal. \href{https://hexagonmath.org/2612.01832v1}{Fourth cumulants at every scale
+in the critical three-dimensional Ising model}. Preprint, Hexagon~2612.01832v1 (2026).
+
+\bibitem{Newman}
+C.~M.~Newman. \href{https://doi.org/10.1007/BF01608542}{Inequalities for Ising models and field
+theories which obey the Lee--Yang theorem}.
+\emph{Commun. Math. Phys.} \textbf{41} (1975), 1--9.
+
+\bibitem{NewmanWu}
+C.~M.~Newman and W.~Wu. \href{https://doi.org/10.1007/s00220-019-03453-0}{Lee--Yang property and
+Gaussian multiplicative chaos}.
+\emph{Commun. Math. Phys.} \textbf{369} (2019), 153--170. \href{https://arxiv.org/abs/1708.08820v3}{arXiv:1708.08820v3}.
+
+\bibitem{OPole}
+OpenAI. \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/An-Isolated-Particle-Pole-for-the-Two-Dimensional-O3-Spin-Field-October-4-2026/o3-particle-pole.pdf}{An isolated particle pole for the two-dimensional $O(3)$ spin field}.
+Preprint, October~4,~2026.
+
+\bibitem{SahuTwo}
+S.~Sahu.
+\href{https://doi.org/10.1088/1742-5468/ae1df4}{Critical probability distributions of the order parameter at two loops: I. Ising universality class}.
+\emph{J. Stat. Mech. Theory Exp.} (2025), 123202.
+\href{https://arxiv.org/abs/2501.18615v3}{arXiv:2501.18615v3}.
+
+\bibitem{SDR}
+S.~Sahu, B.~Delamotte and A.~Ran\c{c}on.
+\href{https://doi.org/10.1103/PhysRevE.111.034128}{Generalization of the central limit theorem to
+critical systems: revisiting perturbation theory}.
+\emph{Phys. Rev. E} \textbf{111} (2025), 034128. \href{https://arxiv.org/abs/2407.12603v2}{arXiv:2407.12603v2}.
+
+\bibitem{TB}
+M.~M.~Tsypin and H.~W.~J.~Bl\"ote. \href{https://doi.org/10.1103/PhysRevE.62.73}{Probability
+distribution of the order parameter for the three-dimensional Ising-model universality class: a
+high-precision Monte Carlo study}.
+\emph{Phys. Rev. E} \textbf{62} (2000), 73--76.
+
+\bibitem{Ursachi}
+A.-S.~Ursachi. \href{https://doi.org/10.21203/rs.3.rs-11440706/v1}{The two-dimensional
+$O(3)$ sigma model: a volume-uniform mass-gap certificate and the one inequality that remains}.
+Preprint, Research Square, v1 (2026).
+
+\bibitem{WKK}
+T.~Wada, M.~Kitazawa and K.~Kanaya.
+\href{https://doi.org/10.7566/JPSJ.95.024002}{Lee--Yang-zero ratio method in three-dimensional
+Ising model}. \emph{J. Phys. Soc. Jpn.} \textbf{95} (2026), 024002.
+\href{https://arxiv.org/abs/2508.20422v2}{arXiv:2508.20422v2}.
+
+\bibitem{Infra}
+guochen wang. \href{https://hexagonmath.org/2612.02303v2}{Strict infrared decay,
+non-Gaussianity and rotational invariance in the critical three-dimensional Ising model}.
+Preprint, Hexagon~2612.02303v2 (2026).
+
+\bibitem{Watanabe}
+Y.~Watanabe. A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model.
+Preprint, \href{https://arxiv.org/abs/2612.02542v1}{arXiv:2612.02542v1} (2026).
+
+\bibitem{Wosiek}
+J.~Wosiek. \href{https://doi.org/10.1103/PhysRevB.49.15023}{Locating analytically critical
+temperatures in some statistical systems}.
+\emph{Phys. Rev. B} \textbf{49} (1994), 15023--15026.
+\href{https://arxiv.org/abs/hep-lat/9312025v1}{arXiv:hep-lat/9312025v1}.
+
+\bibitem{XFL}
+J.~Xu, A.~M.~Ferrenberg and D.~P.~Landau.
+\href{https://doi.org/10.1103/PhysRevE.101.023315}{High-resolution Monte Carlo study of the
+order-parameter distribution of the three-dimensional Ising model}.
+\emph{Phys. Rev. E} \textbf{101} (2020), 023315.
+
+\bibitem{ZT}
+B.~Zheng and S.~Trimper.
+\href{https://doi.org/10.1103/PhysRevLett.87.188901}{Comment on ``Universal Fluctuations in Correlated Systems''}.
+\emph{Phys. Rev. Lett.} \textbf{87} (2001), 188901.
+\href{https://arxiv.org/abs/cond-mat/0109003v1}{arXiv:cond-mat/0109003v1}.
+\end{thebibliography}
+
+\end{document}
